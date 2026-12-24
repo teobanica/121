@@ -1,0 +1,1058 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Sound speeds in a Yang-Gaudin gas of lithium atoms}
+\author{Teo 2.2 and Opus 5.6}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A gas of lithium 6 on a line, with 2 spin states and with repulsion, has 2 sounds, one for the density and one for the spin. At zero temperature it is described by the equations of Yang and Gaudin. We prove an exact law which relates the 2 speeds, at every density $n$ and for every coupling $g$. The difference of their squares is $g/\pi\hbar$ times the derivative of $nv_s$ with respect to $n$, where $v_s$ is the speed of the spin sound. So the equation of state of the gas determines its spin sound. When the repulsion increases, the density sound becomes faster and the spin sound becomes slower, compared with the Fermi speed, and we prove that both are monotone over the whole range. The 2 speeds determine the density and the coupling, and we find explicit bounds for the coupling. The average of the 2 speeds is remarkably close to the Fermi speed, and numerically the difference is never more than $1.3$ percent. The law remains true for a gas with more spin states. When their number tends to infinity, it becomes the classical formula for the speed of sound in terms of the pressure. In a trap a spin wave needs an infinite time to reach the edge of the cloud, in the local density approximation, and the equation of the spin waves has no normal modes. We discuss what this means for the experiment with lithium at Rice University.
+\end{abstract}
+
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+What is the sound of a gas of fermions on a line? If the atoms have 2 spin states and repel each other, there are 2 answers. A wave of density compresses the gas. In a wave of spin the 2 populations move in opposite directions, and the total density does not change. The 2 waves have different speeds. This is called spin-charge separation, a name which comes from the electrons in a metal.
+
+In 2022 the group of Hulet at Rice University measured both waves in a gas of lithium 6, by changing the repulsion between the atoms~\cite{Se}. They observed that a stronger repulsion makes the wave of density faster and the wave of spin slower. The purpose of this paper is to understand the 2 speeds, and the relation between them.
+
+This belongs to our project on sound across the periodic table. For rubidium~\cite{AL} the gas was also on a line, but the atoms were bosons with a single sound. For sodium~\cite{CLs} there were 2 sounds, and for chromium~\cite{OT} there were 4, in the approximation of Gross and Pitaevskii. With lithium we meet fermions for the first time. The ideal uniform gas is a solvable model, and its equations were found by Yang~\cite{Y} and by Gaudin~\cite{G} in 1967.
+
+We consider atoms of mass $m$ with 2 spin states, equally populated, on a line, at zero temperature. Let $n$ be the density, that is, the number of atoms per unit length. When 2 atoms with opposite spins meet, they repel each other through the potential $g\,\delta(x)$ with $g>0$. Two atoms with the same spin never meet, by the Pauli principle. We denote by $v_c$ the speed of the density sound and by $v_s$ the speed of the spin sound. Here is our main result.
+
+\begin{introthm}\label{A}
+For every density $n$ and every coupling $g>0$, the $2$ speeds satisfy the law
+\[
+ v_c^2-v_s^2=\frac{g}{\pi\hbar}\cdot\frac{\partial(nv_s)}{\partial n} ,
+\]
+where the derivative is taken at fixed $g$.
+\end{introthm}
+
+There is no other quantity in this formula, and it is exact. The function $v_c(n)$ comes from the equation of state, because $mv_c^2$ is the derivative of the pressure with respect to the density. Then the law is a differential equation for $v_s$, and it has a single positive solution. So the pressure of the gas knows how fast the spin travels.
+
+We did not find the law in the literature, but its ingredients are known. Jiang, He and Guan~\cite{JHG} gave a formula for the speed of the spin sound at arbitrary coupling, as a quotient of 2 integrals with a hyperbolic cosine. Bajnok, Balog and Vona~\cite{BBV} found differential equations for integrals of this type, in a general setting which includes other models. The denominator in the formula of~\cite{JHG} is one of these integrals. If we put the 2 things together we get a closed relation between the 2 speeds. We give a direct and complete proof. A similar method was used by Ristivojevic~\cite{Ri} for the moments of the distribution of a Bose gas, and the fermions are mentioned there as a problem for the future.
+
+The natural unit is the common speed of the 2 sounds without interaction, which is the Fermi speed $v_F=\pi\hbar n/2m$. The strength of the repulsion is measured by the number $\gamma=mg/\hbar^2n$.
+
+\begin{introthm}\label{B}
+When $\gamma$ increases from $0$ to $\infty$, the ratio $v_c/v_F$ is strictly increasing, from $1$ to $2$, and the ratio $v_s/v_F$ is strictly decreasing, from $1$ to $0$.
+\end{introthm}
+
+In particular the ratio $v_s/v_c$ decreases strictly. This is what one sees in every plot of these functions, such as the one below, but we do not know of a previous proof. The first half of the theorem is easy. The second half needs an upper bound for the resolvent of an integral equation on an interval, which we find by comparison with the whole line.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=2.3cm,>=stealth,font=\small]
+\draw[->] (-1.05,0)--(3.25,0) node[right] {$\gamma$};
+\draw[->] (-1,0)--(-1,2.25) node[left] {$v/v_F$};
+\foreach \x/\t in {-1/0.1,0/1,1/10,2/100,3/1000} \draw (\x,.03)--(\x,-.03) node[below] {$\t$};
+\foreach \y in {0,1,2} \draw (-.97,\y)--(-1.03,\y) node[left] {$\y$};
+\draw[black!30] (-1,1)--(3,1); \draw[black!30] (-1,2)--(3,2);
+\draw[magenta,very thick] plot coordinates {(-1.000,1.0101) (-0.929,1.0119) (-0.857,1.0140) (-0.786,1.0165) (-0.714,1.0194) (-0.643,1.0228) (-0.571,1.0268) (-0.500,1.0315) (-0.429,1.0371) (-0.357,1.0436) (-0.286,1.0512) (-0.214,1.0600) (-0.143,1.0704) (-0.071,1.0824) (0.000,1.0964) (0.071,1.1127) (0.143,1.1314) (0.214,1.1529) (0.286,1.1775) (0.357,1.2054) (0.429,1.2369) (0.500,1.2718) (0.571,1.3103) (0.643,1.3520) (0.714,1.3965) (0.786,1.4430) (0.857,1.4907) (0.929,1.5385) (1.000,1.5856) (1.071,1.6309) (1.143,1.6737) (1.214,1.7135) (1.286,1.7499) (1.357,1.7827) (1.429,1.8120) (1.500,1.8379) (1.571,1.8606) (1.643,1.8805) (1.714,1.8977) (1.786,1.9125) (1.857,1.9254) (1.929,1.9363) (2.000,1.9458) (2.071,1.9538) (2.143,1.9607) (2.214,1.9666) (2.286,1.9716) (2.357,1.9759) (2.429,1.9795) (2.500,1.9826) (2.571,1.9852) (2.643,1.9874) (2.714,1.9893) (2.786,1.9909) (2.857,1.9923) (2.929,1.9935) (3.000,1.9945)};
+\draw[blue,very thick] plot coordinates {(-1.000,0.9899) (-0.929,0.9881) (-0.857,0.9860) (-0.786,0.9835) (-0.714,0.9806) (-0.643,0.9772) (-0.571,0.9732) (-0.500,0.9685) (-0.429,0.9630) (-0.357,0.9565) (-0.286,0.9490) (-0.214,0.9401) (-0.143,0.9299) (-0.071,0.9179) (0.000,0.9041) (0.071,0.8882) (0.143,0.8699) (0.214,0.8489) (0.286,0.8251) (0.357,0.7982) (0.429,0.7681) (0.500,0.7347) (0.571,0.6983) (0.643,0.6589) (0.714,0.6169) (0.786,0.5731) (0.857,0.5279) (0.929,0.4823) (1.000,0.4370) (1.071,0.3930) (1.143,0.3508) (1.214,0.3110) (1.286,0.2741) (1.357,0.2402) (1.429,0.2096) (1.500,0.1821) (1.571,0.1576) (1.643,0.1361) (1.714,0.1171) (1.786,0.1006) (1.857,0.0862) (1.929,0.0738) (2.000,0.0631) (2.071,0.0539) (2.143,0.0459) (2.214,0.0392) (2.286,0.0334) (2.357,0.0284) (2.429,0.0241) (2.500,0.0205) (2.571,0.0175) (2.643,0.0148) (2.714,0.0126) (2.786,0.0107) (2.857,0.0091) (2.929,0.0077) (3.000,0.0065)};
+\draw[brown,thick,dashed] plot coordinates {(-1.000,1.0000) (-0.929,1.0000) (-0.857,1.0000) (-0.786,1.0000) (-0.714,1.0000) (-0.643,1.0000) (-0.571,1.0000) (-0.500,1.0000) (-0.429,1.0000) (-0.357,1.0000) (-0.286,1.0001) (-0.214,1.0001) (-0.143,1.0001) (-0.071,1.0002) (0.000,1.0003) (0.071,1.0004) (0.143,1.0006) (0.214,1.0009) (0.286,1.0013) (0.357,1.0018) (0.429,1.0025) (0.500,1.0033) (0.571,1.0043) (0.643,1.0055) (0.714,1.0067) (0.786,1.0080) (0.857,1.0093) (0.929,1.0104) (1.000,1.0113) (1.071,1.0119) (1.143,1.0122) (1.214,1.0122) (1.286,1.0120) (1.357,1.0115) (1.429,1.0108) (1.500,1.0100) (1.571,1.0091) (1.643,1.0083) (1.714,1.0074) (1.786,1.0066) (1.857,1.0058) (1.929,1.0051) (2.000,1.0044) (2.071,1.0039) (2.143,1.0033) (2.214,1.0029) (2.286,1.0025) (2.357,1.0021) (2.429,1.0018) (2.500,1.0016) (2.571,1.0013) (2.643,1.0011) (2.714,1.0010) (2.786,1.0008) (2.857,1.0007) (2.929,1.0006) (3.000,1.0005)};
+\node[magenta] at (.62,1.72) {density}; \node[blue] at (1.35,.42) {spin}; \node[brown] at (2.6,1.12) {average};
+\end{tikzpicture}
+\end{center}
+
+The dashed curve is the average of the 2 speeds. It is almost flat. From the known expansion of the energy we obtain
+\[
+ \frac{v_c+v_s}{2v_F}=1+\frac{\gamma^3}{2\pi^6}+O(\gamma^4)
+\]
+for weak repulsion, so the terms with $\gamma$ and $\gamma^2$ cancel. Numerically the average is always between $1$ and $1.0123$. So the sounds give an estimate for the density of the gas. In fact they determine both the density and the coupling.
+
+\begin{introthm}\label{C}
+The speeds $v_c>v_s>0$ of the $2$ sounds determine the density and the coupling. Moreover
+\[
+ \max\left(v_c-v_s\,,\ \frac{v_c^2-v_s^2}{3v_s}\right)<\frac{g}{\pi\hbar}<\frac{v_c^2-v_s^2}{2v_s} ,
+\]
+at every density. For weak repulsion the first and the last terms have the same limiting behavior, and for strong repulsion the lower bound becomes sharp.
+\end{introthm}
+
+The method has nothing to do with the number 2. Consider $\kappa$ spin states with equal populations and with the same repulsion between any 2 of them. This is the model of Sutherland~\cite{Su}, and it was realized with ytterbium in~\cite{Pg}, with up to 6 states. There is a density sound with speed $v_c$, and all the spin waves have the same speed $v_s$.
+
+\begin{introthm}\label{D}
+For a gas with $\kappa\geq2$ spin states and equal populations we have
+\[
+ v_c^2-v_s^2=\frac{\kappa g}{2\pi\hbar}\cdot\frac{\partial(nv_s)}{\partial n} ,
+\]
+and for $\kappa\to\infty$ this becomes the formula $mv_c^2=\partial P/\partial n$ for a gas of bosons with pressure $P$ and with the same coupling.
+\end{introthm}
+
+So the law of Theorem A belongs to a family which starts at $\kappa=2$ and ends with a formula known since Newton and Laplace. For bosons on a line, this is the sound speed that we studied for rubidium.
+
+The experiments are done with a trap, where the density decreases to 0 at the edge of the cloud. In the local density approximation we find what happens to a spin wave there.
+
+\begin{introthm}\label{E}
+Suppose that the force $f$ of the trap at the edge of the cloud is not $0$. In the local density approximation, a wave of density crosses the cloud in a finite time. A wave of spin slows down near the edge, its distance to the edge decreases as $e^{-\lambda t}$, with
+\[
+ \lambda=\frac{2\pi f}{3\hbar c} ,\qquad c=\frac{mg}{\hbar^2} ,
+\]
+and it never arrives. The operator of the spin waves has continuous spectrum, without eigenvalues.
+\end{introthm}
+
+The exponential slowing down without reflection was found by Kecke, Grabert and H\"ausler~\cite{KG} for a harmonic trap. We extend it to other traps, and we add the statement about the spectrum. So the spin has no normal modes in this approximation. At the end we compute the 2 speeds with the parameters of~\cite{Se}, and we discuss the temperature, the finite momentum of the measurement, and the confinement.
+
+Our theorems are about the equations of Yang and Gaudin for an infinite system, with the usual definition of the 2 speeds in terms of dressed energies. The passage from the atoms to these equations is standard in physics, but it is less rigorous than for the bosons of Lieb and Liniger, as explained in~\cite{ARS}. We take the equations as the starting point.
+
+The paper is organized as follows. In Section 1 we describe the gas and its equations. In Section 2 we express the 2 speeds in terms of one integral equation, and in Section 3 we differentiate it with respect to the edge of the interval. In Section 4 we prove the law, and in Section 5 the monotonicity. In Section 6 we study weak and strong repulsion, and in Section 7 the bounds. Section 8 is about more spin states, Section 9 about the trap, and Section 10 about the experiment. Section 11 contains a summary of the programs and some questions.
+
+\medskip
+
+{\em Acknowledgements.} We would like to thank GPT for a very useful report on this paper, and in particular for the comments on the temperature, on the expansion for weak repulsion, and on the comparison with the experiment.
+
+\section{Lithium atoms on a line}
+
+Lithium was discovered by Arfwedson in 1817, in a mineral from Sweden, and its name comes from the Greek word for stone. It has 2 stable isotopes. The atoms of $^7$Li are bosons, and those of $^6$Li are fermions, with 3 protons, 3 neutrons and 3 electrons. In a strong magnetic field the lowest states of $^6$Li differ only by the spin of the nucleus. One can put the atoms in 2 of these states and tune the scattering length between them with the field. This is why lithium became one of the favorite atoms for the study of interacting fermions. We refer to~\cite{GBL} for a review of the case of one dimension.
+
+To make a line, the atoms are confined by light to thin tubes. If the motion across the tube is frozen in its ground state, then $N$ atoms in a tube are described by the operator
+\[
+ H=-\frac{\hbar^2}{2m}\sum_i\frac{\partial^2}{\partial x_i^2}+g\sum_{i<j}\delta(x_i-x_j) ,
+\]
+acting on wave functions with values in $(\mathbb C^2)^{\otimes N}$, which are antisymmetric when we exchange both the positions and the spins of 2 atoms. In a triplet state the function of the positions vanishes when 2 atoms meet, so the interaction acts only on singlets. We set $c=mg/\hbar^2$, which is the inverse of a length. The coupling is $\gamma=c/n$.
+
+The picture shows the 2 waves. In the first one the atoms get closer together and the spins alternate as before. In the second one the density is constant, and there are more spins up on the left and more spins down on the right.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\foreach \x/\s in {0/1,.9/-1,1.75/1,2.5/-1,3.1/1,3.6/-1,4.1/1,4.6/-1,5.2/1,5.95/-1,6.8/1,7.7/-1} {\fill[magenta] (\x,1.5) circle (2pt); \draw[->,thick] (\x,1.5-.28*\s)--(\x,1.5+.32*\s);}
+\foreach \i/\s in {0/1,1/-1,2/1,3/1,4/-1,5/1,6/-1,7/1,8/-1,9/-1,10/1,11/-1} {\fill[blue] (.7*\i,0) circle (2pt); \draw[->,thick] (.7*\i,-.28*\s)--(.7*\i,.32*\s);}
+\node[magenta,right] at (8.3,1.5) {density}; \node[blue,right] at (8.3,0) {spin};
+\end{tikzpicture}
+\end{center}
+
+In most of the paper we use the units $\hbar=2m=1$, as usual for this model. Then $H=-\sum\partial_i^2+2c\sum\delta(x_i-x_j)$, a free atom with momentum $k$ has energy $k^2$ and speed $2k$, and the Fermi speed is $v_F=\pi n$. A speed in these units becomes a true speed after multiplication by $\hbar/2m$.
+
+Now put $N$ atoms on a circle of length $L$, with $M$ of them with spin down. By the theorem of Yang and Gaudin the energies are $\sum k_j^2$, where the numbers $k_1,\ldots,k_N$ and the auxiliary numbers $\lambda_1,\ldots,\lambda_M$ solve the equations
+\[
+ e^{ik_jL}=\prod_{a}\frac{k_j-\lambda_a+\frac{ic}{2}}{k_j-\lambda_a-\frac{ic}{2}} ,\qquad
+ \prod_j\frac{\lambda_a-k_j+\frac{ic}{2}}{\lambda_a-k_j-\frac{ic}{2}}=\prod_{b\neq a}\frac{\lambda_a-\lambda_b+ic}{\lambda_a-\lambda_b-ic} .
+\]
+We will say that $k_j$ are the rapidities of the density and $\lambda_a$ those of the spin. In the ground state with $M=N/2$ all of them are real. For a large system the $k_j$ fill an interval $[-Q,Q]$ with some density $\rho(k)$, and the $\lambda_a$ fill the whole line with some density $\sigma(\lambda)$. The logarithms of the equations give
+\[
+ \rho(k)=\frac1{2\pi}+\int_{\mathbb R}a_1(k-\lambda)\sigma(\lambda)\,d\lambda ,\qquad
+ \sigma(\lambda)=\int_{-Q}^Qa_1(\lambda-k)\rho(k)\,dk-\int_{\mathbb R}a_2(\lambda-\lambda')\sigma(\lambda')\,d\lambda' ,
+\]
+where $a_j(x)=\frac1\pi\cdot\frac{jc/2}{(jc/2)^2+x^2}$. The number $Q$ is fixed by the density $n=\int_{-Q}^Q\rho$.
+
+The unknown $\sigma$ can be eliminated, because it lives on the whole line. We use the Fourier transform $\widehat f(\omega)=\int f(x)e^{-i\omega x}dx$, for which $\widehat a_j=e^{-jc|\omega|/2}$.
+
+\begin{thm}\label{one}
+The density of rapidities of the balanced gas is the solution of
+\[
+ \rho(k)=\frac1{2\pi}+\int_{-Q}^QR(k-q)\rho(q)\,dq ,\qquad
+ R(x)=\frac1{2\pi}\int_{\mathbb R}\frac{e^{i\omega x}}{1+e^{c|\omega|}}\,d\omega ,
+\]
+and we have $\sigma(\lambda)=\int_{-Q}^Qs(\lambda-k)\rho(k)\,dk$ with $s(x)=1/(2c\cosh(\pi x/c))$.
+\end{thm}
+
+\begin{proof}
+Extend $\rho$ by $0$ outside $[-Q,Q]$ in the second equation. It becomes $(1+e^{-c|\omega|})\widehat\sigma=e^{-c|\omega|/2}\widehat\rho$, hence $\widehat\sigma=\widehat\rho/(2\cosh(c\omega/2))$. The function $s$ has the Fourier transform $1/(2\cosh(c\omega/2))$, and this gives the formula for $\sigma$. We insert it in the first equation. The product $e^{-c|\omega|/2}/(2\cosh(c\omega/2))$ is $1/(1+e^{c|\omega|})$, which gives the kernel $R=a_1*s$. At $\omega=0$ we get $\int\sigma=\frac12\int\rho$, so the gas is balanced.
+\end{proof}
+
+\section{Two speeds from one equation}
+
+The kernel $R$ is positive and even, since it is the convolution of 2 such functions, and $\int_{\mathbb R}R=\frac12$. So the operator with kernel $R(k-q)$ on $[-Q,Q]$ has norm less than $\frac12$. For a bounded function $f$ on $[-Q,Q]$ we denote by $f^Q$ the solution of
+\[
+ f^Q(k)=f(k)+\int_{-Q}^QR(k-q)f^Q(q)\,dq .
+\]
+We will call $f^Q$ the dressed function. In terms of the resolvent $L$, which is the sum of the kernels of all the powers of the operator, we have $f^Q(k)=f(k)+\int_{-Q}^QL(k,q)f(q)\,dq$. The function $L$ is positive and symmetric, and $L(-k,-q)=L(k,q)$. The dressing preserves the parity of $f$, and it preserves positivity. For instance $\rho=1^Q/2\pi$.
+
+From now on, until the end of Section 7, we take $c=1$. This is a choice of the unit of length, and the dependence on $c$ can be restored at the end. The density $n$ is then $1/\gamma$, and all the quantities become functions of $Q$, or of $n$.
+
+The excitations of the gas are described by dressed energies. For the density we have the function $\varepsilon$ with $\varepsilon(k)=k^2-\mu+\int_{-Q}^QR(k-q)\varepsilon(q)\,dq$ and $\varepsilon(\pm Q)=0$, where $\mu$ is the chemical potential. An integration by parts shows that $\varepsilon'=(2k)^Q$. For the spin the energy is $\phi(\lambda)=\int_{-Q}^Qs(\lambda-k)\varepsilon(k)\,dk$. The momenta have the derivatives $2\pi\rho(k)$ and $2\pi\sigma(\lambda)$. The slow excitations are at the end of each distribution, which is $k=Q$ for the density and $\lambda=\infty$ for the spin. Therefore
+\[
+ v_c=\frac{\varepsilon'(Q)}{2\pi\rho(Q)} ,\qquad v_s=\lim_{\lambda\to\infty}\frac{|\phi'(\lambda)|}{2\pi\sigma(\lambda)} .
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\draw[->] (-5,1.4)--(5.2,1.4) node[right] {$k$}; \draw[->] (-5,0)--(5.2,0) node[right] {$\lambda$};
+\draw[magenta,line width=2.2pt] (-2.2,1.4)--(2.2,1.4); \draw[blue,line width=2.2pt] (-5,0)--(5,0);
+\fill (-2.2,1.4) circle (1.8pt); \fill (2.2,1.4) circle (1.8pt);
+\node[below] at (-2.2,1.3) {$-Q$}; \node[below] at (2.2,1.3) {$Q$};
+\node[above,magenta] at (0,1.45) {density}; \node[above,blue] at (0,.05) {spin};
+\draw[->] (2.7,2.1)--(2.28,1.5); \node[right] at (2.7,2.15) {$v_c$ is read here}; \draw[->] (4.3,.7)--(4.85,.12); \node[left] at (4.3,.72) {and $v_s$ there};
+\end{tikzpicture}
+\end{center}
+
+These definitions are standard, see~\cite{GBL,HJ,JHG}. The speeds are the slopes of the energy as a function of the momentum, and they are the 2 parameters of the theory of Luttinger liquids. For the speed of the density there is also the relation $v_c^2=2n\,d\mu/dn$. We now write both speeds in terms of dressed functions. Let
+\[
+ Z=1^Q(Q) ,\quad E=(2k)^Q(Q) ,\quad F=(\cosh\pi k)^Q(Q) ,\quad G=(\sinh\pi k)^Q(Q) ,
+\]
+which are positive for $Q>0$. The number $Z$ is known as the dressed charge.
+
+\begin{thm}\label{two}
+The $2$ speeds are given by the formulas
+\[
+ v_c=\frac EZ ,\qquad v_s=\frac{\int_{-Q}^Q\sinh(\pi k)\,(2k)^Q(k)\,dk}{\int_{-Q}^Q\cosh(\pi k)\,1^Q(k)\,dk}
+\]
+for every $Q>0$.
+\end{thm}
+
+\begin{proof}
+The first formula is the definition of $v_c$. For the second one we have $s(\lambda-k)=e^{-\pi(\lambda-k)}(1+O(e^{-2\pi(\lambda-k)}))$ when $\lambda\to\infty$, uniformly in $k\in[-Q,Q]$, and the same for the derivative. So $\sigma(\lambda)$ is equivalent to $e^{-\pi\lambda}\int e^{\pi k}\rho(k)\,dk$, and $\phi'(\lambda)$ to $-\pi e^{-\pi\lambda}\int e^{\pi k}\varepsilon(k)\,dk$. The functions $\rho$ and $\varepsilon$ are even, hence $e^{\pi k}$ can be replaced by $\cosh\pi k$. Since $\varepsilon(\pm Q)=0$, an integration by parts gives $\pi\int\cosh(\pi k)\varepsilon=-\int\sinh(\pi k)\varepsilon'$. We divide by $2\pi\int\cosh(\pi k)\rho$ and we use $2\pi\rho=1^Q$.
+\end{proof}
+
+By the integration by parts in the proof, the formula for $v_s$ is equivalent to the one of Jiang, He and Guan~\cite{JHG}. The 2 formulas look very different. The first one is about the values at the edge $Q$, and the second one is about integrals over the whole interval. The spin sound is an average over all the rapidities, with a weight that increases exponentially towards the edges.
+
+For the numerical computations in this paper we use Theorem~\ref{two}, with the module \texttt{gas.py}. It solves the integral equation by the method of Nystr\"om, with the points of Gauss and Legendre. The kernel is expressed with the digamma function, so that no Fourier integral has to be computed.
+
+\section{Moving the edge of the interval}
+
+When atoms are added to the gas, the edge $Q$ moves to the right. We want to know how the dressed functions change. The key is that $R(k-q)$ depends only on the difference $k-q$, so that a derivative with respect to the position can be compared with a derivative with respect to the edge. We denote by
+\[
+ r=L(Q,-Q)
+\]
+the resolvent between the 2 ends of the interval. This is a positive function of $Q$, and it will be the only trace of the kernel in our equations. Relations of this type were found in~\cite{BBV}, for general kernels and for sources $\cosh\alpha k$. We include the proofs, which are short.
+
+\begin{lem}\label{edge}
+Let $f$ be a smooth function which is even or odd, and let $\pm$ be $+$ if $f$ is even and $-$ if $f$ is odd. Then
+\[
+ \frac{d}{dQ}\,f^Q(Q)=(f')^Q(Q)\pm2r\,f^Q(Q) ,
+\]
+where $f'$ is the usual derivative.
+\end{lem}
+
+\begin{proof}
+We differentiate the equation of $f^Q$ with respect to $Q$, with $k$ fixed. This gives the same equation for $\partial_Qf^Q$, with the source $R(k-Q)f^Q(Q)+R(k+Q)f^Q(-Q)$. The dressed function of $R(k-Q)$ is $L(k,Q)$, hence
+\[
+ \partial_Qf^Q(k)=L(k,Q)f^Q(Q)+L(k,-Q)f^Q(-Q) .
+\]
+Now we differentiate with respect to $k$. The derivative of $R(k-q)$ in $k$ is minus the derivative in $q$, and an integration by parts gives
+\[
+ \partial_kf^Q(k)=(f')^Q(k)-L(k,Q)f^Q(Q)+L(k,-Q)f^Q(-Q) .
+\]
+We add the 2 formulas at $k=Q$. The terms with $L(Q,Q)$ cancel, and $f^Q(-Q)=\pm f^Q(Q)$.
+\end{proof}
+
+We also need the derivatives of integrals, such as the ones which appear in the formula for the spin sound. These are even simpler, since the resolvent disappears.
+
+\begin{lem}\label{pair}
+For smooth functions $f,h$ with the same parity we have
+\[
+ \frac{d}{dQ}\int_{-Q}^Qf(k)h^Q(k)\,dk=2f^Q(Q)h^Q(Q) ,
+\]
+and the integral is symmetric in $f,h$.
+\end{lem}
+
+\begin{proof}
+The symmetry follows from the symmetry of $L$. The derivative of the integral has the term $f(Q)h^Q(Q)+f(-Q)h^Q(-Q)$ from the ends of the interval, and the term with $\partial_Qh^Q$, for which we use the formula in the previous proof. The coefficient of $h^Q(Q)$ is then $f(Q)+\int f(k)L(k,Q)\,dk=f^Q(Q)$, and the coefficient of $h^Q(-Q)$ is $f^Q(-Q)$. The parity gives the result.
+\end{proof}
+
+With the functions $1$, $2k$, $\cosh\pi k$ and $\sinh\pi k$ we obtain a closed system. The derivative of each of them is again in the list, up to a factor. We denote by a prime the derivative with respect to $Q$.
+
+\begin{prop}\label{sys}
+The functions $Z,E,F,G$ and the density $n$ satisfy
+\[
+ Z'=2rZ ,\quad E'=2Z-2rE ,\quad F'=\pi G+2rF ,\quad G'=\pi F-2rG ,\quad n'=\frac{Z^2}{\pi} ,
+\]
+with the values $Z=F=1$ and $E=G=n=0$ at $Q=0$.
+\end{prop}
+
+\begin{proof}
+The first 4 equations are Lemma~\ref{edge}. For the last one, $n=\frac1{2\pi}\int 1\cdot1^Q$, and Lemma~\ref{pair} gives $n'=\frac1{2\pi}\cdot2Z^2$.
+\end{proof}
+
+So the density is an increasing function of $Q$, and we can use $n$ as a variable instead of $Q$. The unknown function $r$ can be eliminated by taking suitable products. For instance $(ZE)'=2Z^2=2\pi n'$, and therefore $ZE=2\pi n$. This is a known relation between the dressed charge and the speed of the density. In the same way the integrals in the formula for $v_s$ can be computed.
+
+\begin{thm}\label{closed}
+We have the formulas
+\[
+ v_c=\frac{2\pi n}{Z^2} ,\qquad v_s=v_c\cdot\frac FG-\frac2\pi
+\]
+for every $Q>0$.
+\end{thm}
+
+\begin{proof}
+The first formula is $ZE=2\pi n$, with $v_c=E/Z$. Let $S=\int\cosh(\pi k)1^Q$ and $T=\int\sinh(\pi k)(2k)^Q$, so that $v_s=T/S$. Lemma~\ref{pair} gives $S'=2FZ$ and $T'=2GE$. By Proposition~\ref{sys} we have
+\[
+ (ZG)'=\pi ZF ,\qquad (EF)'=2ZF+\pi EG .
+\]
+Therefore $ZG=\frac\pi2S$, since both sides vanish at $Q=0$, and similarly
+\[
+ T=\frac2\pi\left(EF-\frac2\pi\,ZG\right) .
+\]
+Dividing the 2 formulas we get $v_s=EF/ZG-2/\pi$.
+\end{proof}
+
+Let $\tau=G/F$. This is a number between 0 and 1, because $\tau'=\pi(1-\tau^2)-4r\tau$, so that $\tau$ is positive for $Q>0$ and cannot reach the value 1. In the usual units the second formula is
+\[
+ \frac{v_c}\tau-v_s=\frac g{\pi\hbar} .
+\]
+In particular $v_c-v_s<g/\pi\hbar$ at every coupling. For weak repulsion $\tau$ tends to 1, and we recover the well known difference of the 2 speeds at the first order in $g$. The next table was computed with the program \texttt{speeds.py}. It contains the 2 speeds and their average, with the Fermi speed as unit, and the number $\tau$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$\gamma$&$v_c/v_F$&$v_s/v_F$&$(v_c+v_s)/2v_F$&$\tau$\\
+\hline
+$0.1$&$1.0101$&$0.9899$&$1.0000$&$0.9999$\\
+\hline
+$0.5$&$1.0494$&$0.9507$&$1.0000$&$0.9976$\\
+\hline
+$1$&$1.0964$&$0.9041$&$1.0003$&$0.9907$\\
+\hline
+$2$&$1.1832$&$0.8195$&$1.0014$&$0.9660$\\
+\hline
+$5$&$1.3868$&$0.6261$&$1.0064$&$0.8459$\\
+\hline
+$10$&$1.5856$&$0.4370$&$1.0113$&$0.6436$\\
+\hline
+$20$&$1.7572$&$0.2666$&$1.0119$&$0.4068$\\
+\hline
+$100$&$1.9458$&$0.0631$&$1.0044$&$0.0957$\\
+\hline
+\end{tabular}
+\end{center}
+
+In the experiment~\cite{Se} the values of $\gamma$ at the center of a tube are at most about 4, so we are in the first half of the table.
+
+\section{The law of 2 sounds}
+
+The formula $v_c/\tau-v_s=2/\pi$ still contains the auxiliary quantity $\tau$. We will now eliminate it, and this gives the law announced in the introduction. We keep the units $\hbar=2m=c=1$, where $g/\pi\hbar$ is replaced by $2/\pi$.
+
+\begin{thm}\label{law}
+The speeds, as functions of the density, satisfy
+\[
+ v_c^2-v_s^2=\frac2\pi\cdot\frac{d(nv_s)}{dn}
+\]
+for every $n>0$.
+\end{thm}
+
+\begin{proof}
+Let $\varphi=F/(Z^2G)$. By Theorem~\ref{closed} we have $v_s+\frac2\pi=2\pi n\varphi$. We write $\varphi$ as the quotient of $F/Z$ by $ZG$. Proposition~\ref{sys} gives
+\[
+ \left(\frac FZ\right)'=\frac{\pi G}Z ,\qquad (ZG)'=\pi ZF ,\qquad
+ \varphi'=\frac{\pi(G^2-F^2)}{Z^2G^2} .
+\]
+The function $r$ has disappeared. We divide by $n'=Z^2/\pi$ and we obtain the Riccati equation
+\[
+ \frac{d\varphi}{dn}=\pi^2\left(\frac1{Z^4}-\varphi^2\right) .
+\]
+Here $1/Z^2=v_c/2\pi n$. We replace also $\varphi$ by $(v_s+\frac2\pi)/2\pi n$ and we multiply by $4n^2$. This gives
+\[
+ \frac2\pi\left(n\,\frac{dv_s}{dn}-v_s-\frac2\pi\right)=v_c^2-\left(v_s+\frac2\pi\right)^2 ,
+\]
+and after simplification we get $v_c^2-v_s^2=\frac2\pi(n\,dv_s/dn+v_s)$, as desired.
+\end{proof}
+
+Theorem~\ref{A} follows by going back to the usual units. Indeed, for a general $c$ the number $2/\pi$ is replaced by $2c/\pi$, and a speed is multiplied by $\hbar/2m$. The new coefficient is $\hbar c/\pi m=g/\pi\hbar$.
+
+As a first test, take a free gas and add a weak repulsion. Then $v_{c,s}=v_F\pm g/2\pi\hbar$ at the first order, so that the left side is $2v_Fg/\pi\hbar$. On the right side $nv_F$ is proportional to $n^2$, its derivative is $2v_F$, and the 2 sides agree. For strong repulsion $v_c$ is close to $2v_F$ and $v_s$ is much smaller, of order $n^2$. The derivative of $nv_s$ is $3v_s$, and we find $4v_F^2=3v_sg/\pi\hbar$. This gives $v_s=\frac{2\pi^2}{3\gamma}v_F$, which is the known value~\cite{GBL}. 
+
+The program \texttt{law.py} checks the law for 4 values of $Q$, with an error below $10^{-10}$. We also tested the 2 speeds themselves, with the program \texttt{finite.py}, which does not use the integral equation. It solves the original equations of Yang and Gaudin for 22, 42 and 82 atoms on a circle, by the method of Newton. Then we move one quantum number at the end of the distribution, and we compare the change of the energy with the change of the momentum. For the spin this is done with one spin down less than in the ground state. Here are the results, in the units $\hbar=2m=c=1$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$\gamma$&$v_c$, 82 atoms&$v_c$, limit&$v_s$, 42 atoms&$v_s$, 82 atoms&extrapolated&$v_s$, limit\\
+\hline
+$1$&$3.44456$&$3.44456$&$2.9455$&$2.8986$&$2.8493$&$2.8404$\\
+\hline
+$3$&$1.31973$&$1.31973$&$0.8190$&$0.7995$&$0.7790$&$0.7810$\\
+\hline
+$10$&$0.49813$&$0.49813$&$0.1499$&$0.1434$&$0.1367$&$0.1373$\\
+\hline
+\end{tabular}
+\end{center}
+
+The columns with the limit come from the integral equation. The extrapolation is linear in $1/N$. For the spin the convergence is slow, as expected from the logarithms in the Heisenberg chain, and the error after the extrapolation is below $0.5$ percent.
+
+If we integrate the law we find a formula for the pressure $P$ of the gas. Recall that $mv_c^2=\partial P/\partial n$.
+
+\begin{cor}\label{pressure}
+In the usual units, the pressure of the gas is
+\[
+ P(n)=\frac{mg}{\pi\hbar}\,nv_s(n)+m\int_0^nv_s(\nu)^2\,d\nu ,
+\]
+so it is determined by the speed of the spin sound at all the densities up to $n$.
+\end{cor}
+
+\begin{proof}
+We multiply the law by $m$ and we integrate from $0$ to $n$. The function $nv_s$ vanishes at $n=0$, and $P(0)=0$.
+\end{proof}
+
+This formula was also tested with \texttt{law.py}, where the pressure is computed from the dressed energy.
+
+Conversely, the pressure determines the spin sound. The Riccati equation becomes linear with the usual substitution, and this gives a second form of the law.
+
+\begin{thm}\label{linear}
+Let $h=g/\pi\hbar$. Then
+\[
+ v_s=h\left(n\,\frac{b'(n)}{b(n)}-1\right) ,\qquad b''=\left(\frac{v_c}{hn}\right)^2b ,\qquad b(0)=0 ,\quad b'(0)=1 ,
+\]
+where the primes are derivatives with respect to $n$. With $v_c$ given, this is the only solution of the law which is positive for all $n>0$, and the only one which tends to $0$ when $n\to0$.
+\end{thm}
+
+\begin{proof}
+Let $v$ be a solution of the law on some interval, with $v$ instead of $v_s$, and define $b$ up to a constant by $b'/b=(v+h)/hn$. Then
+\[
+ \frac{b''}b=\left(\frac{b'}b\right)'+\left(\frac{b'}b\right)^2=\frac{v'}{hn}-\frac{v+h}{hn^2}+\frac{(v+h)^2}{h^2n^2}=\frac{h(nv'+v)+v^2}{h^2n^2} ,
+\]
+which is $v_c^2/h^2n^2$. Conversely each solution $b$ of the linear equation gives a solution of the law. The quotient $v_c/n=2\pi/Z^2$ is a smooth function of $n$ up to $n=0$, in our units, so the linear equation is regular there. If $b(0)\neq0$ then $nb'/b\to0$ and $v\to-h$. If $b(0)=0$ then $nb'/b\to1$ and $v\to0$. The second case determines $b$ up to a constant, and $v_s$ is of this type. Here $b$ is convex as long as it is positive, so it has no zero for $n>0$, and the formula holds everywhere.
+\end{proof}
+
+The function $b$ has a simple meaning. Up to a constant it is the integral $S=\int\cosh(\pi k)1^Q$ in the denominator of $v_s$, as a function of the density. The linear equation for this integral is a case of the equations in~\cite{BBV}.
+
+There is a consequence for the magnetism of the gas. Suppose that the 2 populations are slightly different, with $n_\uparrow-n_\downarrow=\delta$. The symmetry under $SU_2$ implies that, at fixed $n$, the energy per unit length increases by $\pi\hbar v_s\delta^2/4+o(\delta^2)$, see~\cite{GBL}. So the spin susceptibility is determined by the compressibility, as a function of the density. Both can be measured on a cloud at rest, without any wave.
+
+\section{Both speeds are monotone}
+
+We compare the 2 speeds with $v_F=\pi n$. For the density sound, Theorem~\ref{closed} gives $v_c/v_F=2/Z^2$. Since $Z'=2rZ$ and $r>0$, the function $Z$ is strictly increasing. So $v_c/v_F$ is strictly decreasing in $n$, that is, strictly increasing in $\gamma=1/n$. This proves half of Theorem~\ref{B}.
+
+The spin sound is more delicate. We introduce the angles of the problem, or rather their hyperbolic version. Let
+\[
+ y=\frac G{\sqrt{F^2-G^2}} ,\qquad q=\frac\pi2\,v_c .
+\]
+If we write $\tau=\tanh\theta$ then $y=\sinh\theta$.
+
+\begin{lem}\label{yq}
+The ratio $v_s/v_F$ is increasing in $n$ at the points where $y>q$. Moreover
+\[
+ y'=\pi\sqrt{1+y^2}-4ry(1+y^2) ,\qquad q'=\pi-4rq ,
+\]
+and both functions vanish at $Q=0$.
+\end{lem}
+
+\begin{proof}
+We have $v_s/2\pi n=\varphi-1/\pi^2n$, with $\varphi$ as in the proof of Theorem~\ref{law}. The derivative of $\varphi$ is $-\pi/(Z^2y^2)$, and the derivative of $-1/\pi^2n$ is $Z^2/\pi^3n^2$. The sum is positive when $y>\pi^2n/Z^2$, and this number is $\frac\pi2v_c=q$. The equation for $q$ follows from $v_c=E/Z$ and from Proposition~\ref{sys}. For $y$ we use $(F^2-G^2)'=4r(F^2+G^2)$. The derivative of $G(F^2-G^2)^{-1/2}$ is
+\[
+ \frac{\pi F-2rG}{\sqrt{F^2-G^2}}-\frac{2rG(F^2+G^2)}{(F^2-G^2)^{3/2}}=\pi\sqrt{1+y^2}-2ry-2ry(1+2y^2) ,
+\]
+and this is the formula in the statement.
+\end{proof}
+
+The 2 equations start in the same way, and we have to show that $y$ stays above $q$. It is enough to look at the points where they could meet, and there we need an upper bound for $r$. The resolvent on the whole line is easy to compute. Since $\widehat R=1/(1+e^{|\omega|})$, we have
+\[
+ \frac1{1-\widehat R}=1+e^{-|\omega|} ,
+\]
+so the resolvent on $\mathbb R$ is the convolution with the Cauchy density $C(x)=\frac1{\pi(1+x^2)}$. The kernels are positive, therefore $L(k,q)\leq C(k-q)$. This is almost sufficient for us, but not quite, and we have to gain about 11 percent.
+
+\begin{prop}\label{ineq}
+For every $Q>0$ we have $4rq\left(\sqrt{1+q^2}+1\right)<\pi$.
+\end{prop}
+
+\begin{proof}
+We have $L=R+RL$ on the interval, and $C=R+R*C$ on the line. From $L\leq C$ we obtain
+\[
+ r=R(2Q)+\int_{-Q}^QR(Q-k)L(k,-Q)\,dk\leq C(2Q)-\int_0^\infty R(t)\,C(2Q+t)\,dt .
+\]
+The derivative of $\log(1+x^2)$ is at most $1$, hence $C(2Q+t)\geq e^{-t}C(2Q)$. Therefore $r\leq(1-\delta)C(2Q)$, where
+\[
+ \delta=\int_0^\infty R(t)e^{-t}\,dt=\frac1\pi\int_0^\infty\frac{d\omega}{(1+e^\omega)(1+\omega^2)} .
+\]
+Since $\tanh x\leq x$ for $x\geq0$, we have $\frac1{1+e^\omega}\geq\frac12-\frac\omega4$. We use this for $\omega\leq2$ and we find
+\[
+ \delta\geq\frac1\pi\int_0^2\frac{\frac12-\frac\omega4}{1+\omega^2}\,d\omega=\frac1\pi\left(\frac{\arctan2}2-\frac{\log5}8\right)>0.112 .
+\]
+The equation $q'=\pi-4rq$ shows that $q<\pi Q$. So the quantity in the statement is less than
+\[
+ 4\cdot\frac{0.888}{\pi(1+4Q^2)}\cdot\pi Q\left(\sqrt{1+\pi^2Q^2}+1\right) .
+\]
+From $\sqrt{1+x^2}\leq x+\frac1{2x}$ we get $4Q(\sqrt{1+\pi^2Q^2}+1)\leq4\pi Q^2+4Q+\frac2\pi$. This is less than $1.112\,\pi(1+4Q^2)$, because the difference is a polynomial of degree $2$ in $Q$ with positive leading coefficient $0.448\,\pi$ and with negative discriminant
+\[
+ 16-4\cdot0.448\,\pi\left(1.112\,\pi-\frac2\pi\right)=-0.08\ldots
+\]
+Finally $0.888\cdot1.112<0.988$, so the quantity is less than $\pi$.
+\end{proof}
+
+The picture shows the left side of the inequality divided by $\pi$, and the bound which comes from the proof. The first one was computed with \texttt{bounds.py}. Its maximum is $0.569$, so there is a lot of room. We used the constant $0.112$ because it leads to a proof without computer.
+
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=3.4cm,>=stealth,font=\small]
+\draw[->] (0,0)--(4.3,0) node[right] {$Q$}; \draw[->] (0,0)--(0,1.15);
+\foreach \x in {0,1,2,3,4} \draw (\x,.02)--(\x,-.02) node[below] {$\x$};
+\foreach \y/\t in {.5/0.5,1/1} \draw (.03,\y)--(-.03,\y) node[left] {$\t$};
+\draw[black!40] (0,1)--(4.1,1);
+\draw[magenta,very thick] plot coordinates {(0.000,0.0018) (0.100,0.1717) (0.200,0.3173) (0.300,0.4230) (0.400,0.4909) (0.500,0.5308) (0.600,0.5526) (0.700,0.5634) (0.800,0.5679) (0.900,0.5689) (1.000,0.5678) (1.100,0.5657) (1.200,0.5632) (1.300,0.5604) (1.400,0.5576) (1.500,0.5548) (1.600,0.5522) (1.700,0.5498) (1.800,0.5475) (1.900,0.5453) (2.000,0.5433) (2.100,0.5414) (2.200,0.5397) (2.300,0.5381) (2.400,0.5366) (2.500,0.5352) (2.600,0.5338) (2.700,0.5326) (2.800,0.5315) (2.900,0.5304) (3.000,0.5294) (3.100,0.5284) (3.200,0.5275) (3.300,0.5267) (3.400,0.5259) (3.500,0.5251) (3.600,0.5244) (3.700,0.5238) (3.800,0.5231) (3.900,0.5225) (4.000,0.5219)};
+\draw[blue,thick,dashed] plot coordinates {(0.000,0.0000) (0.100,0.2226) (0.200,0.4251) (0.300,0.5920) (0.400,0.7185) (0.500,0.8088) (0.600,0.8711) (0.700,0.9131) (0.800,0.9411) (0.900,0.9596) (1.000,0.9715) (1.100,0.9789) (1.200,0.9833) (1.300,0.9856) (1.400,0.9865) (1.500,0.9864) (1.600,0.9856) (1.700,0.9843) (1.800,0.9828) (1.900,0.9810) (2.000,0.9791) (2.100,0.9772) (2.200,0.9752) (2.300,0.9732) (2.400,0.9712) (2.500,0.9693) (2.600,0.9674) (2.700,0.9655) (2.800,0.9637) (2.900,0.9620) (3.000,0.9603) (3.100,0.9587) (3.200,0.9572) (3.300,0.9556) (3.400,0.9542) (3.500,0.9528) (3.600,0.9514) (3.700,0.9501) (3.800,0.9489) (3.900,0.9477) (4.000,0.9465)};
+\node[magenta] at (3,.45) {exact}; \node[blue] at (3,.88) {bound in the proof};
+\end{tikzpicture}
+\end{center}
+
+We can now compare the 2 functions.
+
+\begin{thm}\label{mono}
+The ratio $v_c/v_F$ is strictly increasing in $\gamma$, and the ratio $v_s/v_F$ is strictly decreasing in $\gamma$.
+\end{thm}
+
+\begin{proof}
+The first statement was proved above. For the second one, let $D=y-q$. By Lemma~\ref{yq} we have
+\[
+ D'+4rD=\pi\left(\sqrt{1+y^2}-1\right)-4ry^3 .
+\]
+The right side is positive for small $Q>0$, since $y$ tends to $0$, so $D>0$ for small $Q>0$. Suppose that $D$ vanishes somewhere, and consider the first such point. There $y=q$ and
+\[
+ D'=q^2\left(\frac\pi{\sqrt{1+q^2}+1}-4rq\right)>0 ,
+\]
+by Proposition~\ref{ineq}. But $D$ is positive before this point, so $D'\leq0$, which is a contradiction. Hence $y>q$ for all $Q>0$, and we can apply Lemma~\ref{yq}.
+\end{proof}
+
+It remains to compute the limits. For $\gamma\to\infty$, that is, $Q\to0$, we have $Z\to1$, so that $v_c/v_F\to2$. For the spin sound $v_s$ is of order $Q^2$ and $n$ is of order $Q$, so $v_s/v_F\to0$. The other end needs an argument.
+
+\begin{prop}\label{ends}
+When $\gamma\to0$ we have $v_c/v_F\to1$ and $v_s/v_F\to1$. Moreover $v_c-v_s\to\frac2\pi$, in the units with $\hbar=2m=c=1$.
+\end{prop}
+
+\begin{proof}
+Here $Q\to\infty$. For $|t|<1$ consider the terms of the series for $1^Q$ at the point $Qt$. The term number $j$ is at most $2^{-j}$ and tends to $2^{-j}$, because $\int R=\frac12$. So $1^Q(Qt)\to2$, and $n/Q=\frac1{2\pi}\int_{-1}^11^Q(Qt)\,dt\to\frac2\pi$. The derivative $n'=Z^2/\pi$ is increasing, hence it has the same limit, and $Z^2\to2$. This gives $v_c/v_F=2/Z^2\to1$. For the spin let $\eta=1-\tau$. From $\tau'=\pi(1-\tau^2)-4r\tau$ we get $\eta'\leq-\pi\eta+4r$, where $r\leq C(2Q)$ is of order $Q^{-2}$. So $\eta$ is of order $Q^{-2}$ too. Since $v_c'<2$ we have $v_c<2Q$, and $v_c-v_s=\frac2\pi-v_c(\frac1\tau-1)$ tends to $\frac2\pi$. We divide by $v_F$, which tends to infinity.
+\end{proof}
+
+This finishes the proof of Theorem~\ref{B}. The last statement is the difference of the speeds at the first order in the coupling, that is, $v_c-v_s\to g/\pi\hbar$ when the density increases and $g$ is fixed.
+
+\section{Weak and strong repulsion}
+
+The law gives relations between the expansions of the 2 speeds. If the pressure is known up to some order, then the spin sound is known up to the same order, without any new integral equation. Let
+\[
+ u=\frac{v_c}{v_F} ,\qquad w=\frac{v_s}{v_F} ,\qquad x=\frac\gamma{\pi^2} .
+\]
+We regard $u,w$ as functions of $x$. Since $v_F$ is proportional to $n$ and $x$ to $1/n$, the law becomes
+\[
+ u^2-w^2=2x\left(2w-x\,\frac{dw}{dx}\right) .
+\]
+For weak repulsion, the energy of the gas was computed to high orders by Marino and Reis~\cite{MR,MRs}, after the work of Iida and Wadati~\cite{IW}. In our units, the energy per unit length divided by $n^3$ has the formal expansion
+\[
+ e(\gamma)=\frac{\pi^2}{12}+\frac\gamma2-\frac{\gamma^2}{12}+\frac{\zeta(3)}{\pi^4}\gamma^3-\frac{3\zeta(3)}{2\pi^6}\gamma^4+\ldots
+\]
+See also~\cite{WPS}. Then $v_c^2=2n\,\partial^2(n^3e)/\partial n^2$. The terms with $\gamma^2$ and $\gamma^3$ do not contribute, because $n^3\gamma^2$ and $n^3\gamma^3$ have degree $1$ and $0$ in $n$. The first 2 terms give $\pi^2n^2+2n$, and the term with $\gamma^4$ gives $-6\zeta(3)/\pi^6n^2$. After division by $v_F^2=\pi^2n^2$ we obtain
+\[
+ u^2=1+2x-6\zeta(3)x^4+O(x^5) .
+\]
+This is supported by the numerical computations, but we do not know of a rigorous estimate of the remainder in the literature. So we take this formula for the density sound as an assumption. For the spin sound no other assumption is needed.
+
+\begin{prop}\label{weak}
+Assume the above expansion of $v_c^2/v_F^2$. Then for $\gamma\to0$ we have
+\[
+ \frac{v_s}{v_F}=1-x+\frac{x^2}2+\frac{x^3}2+\left(\frac78-3\zeta(3)\right)x^4+O(x^5) ,
+\]
+with $x=\gamma/\pi^2$.
+\end{prop}
+
+\begin{proof}
+If $w=1+w_1x+w_2x^2+\ldots$ is a formal solution of the law, the powers $x,x^2,x^3,x^4$ give
+\[
+ 2=2w_1+4 ,\quad 0=2w_2+w_1^2+2w_1 ,\quad 0=2w_3+2w_1w_2 ,\quad -6\zeta(3)=2w_4+2w_1w_3+w_2^2-2w_3 .
+\]
+The solution is $w_1=-1$, $w_2=w_3=\frac12$ and $w_4=\frac78-3\zeta(3)$. Let $W$ be the polynomial of degree $4$ with these coefficients. As a function of $n$, the law is
+\[
+ \frac{dw}{dn}+\frac{2w}n=\frac{\pi^2}2(u^2-w^2) ,
+\]
+and $W$ satisfies it up to an error $O(n^{-5})$. So the difference $D=w-W$ satisfies
+\[
+ \frac{dD}{dn}+\left(\frac2n+\frac{\pi^2}2(w+W)\right)D=O(n^{-5}) .
+\]
+The coefficient of $D$ tends to $\pi^2$, by Proposition~\ref{ends}. The formula of variation of constants, with the integral divided at $n/2$, gives $D=O(n^{-5})$.
+\end{proof}
+
+The expansion of $v_c/v_F$ starts with $1+x-\frac{x^2}2+\frac{x^3}2$, and it differs from the one of $v_s/v_F$ by the signs of the terms with $x$ and $x^2$. In the sum these terms cancel.
+
+\begin{cor}\label{mean}
+With the same assumption, for $\gamma\to0$ the average of the $2$ speeds satisfies
+\[
+ \frac{v_c+v_s}{2v_F}=1+\frac{x^3}2+\left(\frac18-3\zeta(3)\right)x^4+O(x^5) ,
+\]
+so it differs from $1$ only at the third order in the coupling.
+\end{cor}
+
+\begin{proof}
+The coefficient of $x^4$ in $v_c/v_F$ is $-\frac58-3\zeta(3)$. We add the expansion of $v_s/v_F$ and we divide by $2$.
+\end{proof}
+
+At the other end, the energy for strong repulsion is $e=\frac{\pi^2}3\left(1-\frac{4\log2}\gamma+\frac{12\log^22}{\gamma^2}+O(\gamma^{-3})\right)$, see~\cite{GBL}. We proceed in the same way.
+
+\begin{prop}\label{strong}
+For $\gamma\to\infty$ we have
+\[
+ \begin{aligned}
+ \frac{v_c^2}{4v_F^2}&=1-\frac{8\log2}\gamma+\frac{40\log^22}{\gamma^2}+O(\gamma^{-3}) ,\\
+ \frac{v_s}{v_F}&=\frac{2\pi^2}{3\gamma}\left(1-\frac{6\log2}\gamma+\frac{24\log^22-\frac{\pi^4}{15}}{\gamma^2}+O(\gamma^{-3})\right) ,
+ \end{aligned}
+\]
+and in particular $(v_c+v_s)/2v_F=1+(\frac{\pi^2}3-4\log2)\gamma^{-1}+O(\gamma^{-2})$.
+\end{prop}
+
+\begin{proof}
+The first formula comes from the energy. Near $Q=0$ the functions of Proposition~\ref{sys} are analytic in $Q$, and $n$ is an analytic function of $Q$ with derivative $1/\pi$ at $0$. So $v_s$ has an expansion in powers of $n=1/\gamma$. We insert $w=A\gamma^{-1}+B\gamma^{-2}+D\gamma^{-3}+\ldots$ in the law, which has the right side $\frac{2\gamma}{\pi^2}(2w-\gamma\,dw/d\gamma)$. The powers $1,\gamma^{-1},\gamma^{-2}$ give
+\[
+ 4=\frac{6A}{\pi^2} ,\qquad -32\log2=\frac{8B}{\pi^2} ,\qquad 160\log^22-A^2=\frac{10D}{\pi^2} ,
+\]
+which determine $A,B,D$. For the last formula we add $2-\frac{8\log2}\gamma$ and $\frac{2\pi^2}{3\gamma}$.
+\end{proof}
+
+The number $\frac{\pi^2}3-4\log2=0.517$ is positive. So the average is larger than $v_F$ for strong repulsion, and also for weak repulsion, under the assumption made above. We tested the expansions with the program \texttt{expansions.py}. The next table contains the values of $v_s/v_F$ from the integral equation and from the 2 formulas.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\gamma$&$0.25$&$0.5$&$1$&$2$&$20$&$50$&$100$\\
+\hline
+exact&$0.97500$&$0.95067$&$0.90413$&$0.81955$&$0.26656$&$0.12097$&$0.06310$\\
+\hline
+expansion&$0.97500$&$0.95067$&$0.90404$&$0.81744$&$0.26472$&$0.12091$&$0.06309$\\
+\hline
+\end{tabular}
+\end{center}
+
+So a few terms are enough outside the region where $\gamma$ is between $2$ and $20$. In between, the average speed is in the following plot. We show the difference between the average and $v_F$, in percent of $v_F$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=2.2cm,>=stealth,font=\small]
+\draw[->] (-1.05,0)--(3.25,0) node[right] {$\gamma$}; \draw[->] (-1,0)--(-1,1.55) node[left] {$\%$};
+\foreach \x/\t in {-1/0.1,0/1,1/10,2/100,3/1000} \draw (\x,.03)--(\x,-.03) node[below] {$\t$};
+\foreach \y/\t in {.5/0.5,1/1} \draw (-.97,\y)--(-1.03,\y) node[left] {$\t$};
+\draw[brown,very thick] plot coordinates {(-1.000,0.0000) (-0.929,0.0001) (-0.857,0.0001) (-0.786,0.0002) (-0.714,0.0003) (-0.643,0.0005) (-0.571,0.0008) (-0.500,0.0013) (-0.429,0.0021) (-0.357,0.0033) (-0.286,0.0052) (-0.214,0.0080) (-0.143,0.0124) (-0.071,0.0188) (0.000,0.0284) (0.071,0.0424) (0.143,0.0623) (0.214,0.0903) (0.286,0.1287) (0.357,0.1800) (0.429,0.2465) (0.500,0.3297) (0.571,0.4300) (0.643,0.5455) (0.714,0.6720) (0.786,0.8027) (0.857,0.9288) (0.929,1.0411) (1.000,1.1314) (1.071,1.1934) (1.143,1.2244) (1.214,1.2247) (1.286,1.1972) (1.357,1.1469) (1.429,1.0793) (1.500,1.0001) (1.571,0.9146) (1.643,0.8269) (1.714,0.7404) (1.786,0.6575) (1.857,0.5798) (1.929,0.5083) (2.000,0.4433) (2.071,0.3851) (2.143,0.3332) (2.214,0.2875) (2.286,0.2474) (2.357,0.2125) (2.429,0.1821) (2.500,0.1558) (2.571,0.1332) (2.643,0.1137) (2.714,0.0970) (2.786,0.0826) (2.857,0.0704) (2.929,0.0599) (3.000,0.0509)};
+\draw[black!40,dashed] (1.179,0)--(1.179,1.228); \node at (1.2,1.38) {$\gamma=15.1$};
+\end{tikzpicture}
+\end{center}
+
+\begin{conjecture}\label{meanc}
+We have $v_F<\frac12(v_c+v_s)<1.0123\,v_F$ for every $\gamma>0$.
+\end{conjecture}
+
+The maximum of the average in our computations is $1.01228\,v_F$, at $\gamma=15.1$, so the upper bound is almost attained. The lower bound is true for $\gamma$ large, by Proposition~\ref{strong}, and for $\gamma$ small under the assumption of Proposition~\ref{weak}. The program \texttt{bounds.py} computes the average for 80 values of $Q$ between $0.01$ and $60$, and then refines the maximum. This is not a proof. The inequality $\frac12(v_c+v_s)<1.5\,v_F$ is clear from Theorem~\ref{B}, and we do not have a proof of a much better bound.
+
+\section{Bounds for the spin sound}
+
+We go back to the law, and we use the monotonicity to obtain estimates without derivatives. Let
+\[
+ p=\frac{d\log v_s}{d\log n}
+\]
+be the local exponent of the spin sound. The law says that $v_c^2-v_s^2=h(1+p)v_s$, with $h=g/\pi\hbar$. For a free gas $v_s$ is proportional to $n$, so $p=1$. For strong repulsion $v_s$ is proportional to $n^2$, so $p=2$.
+
+\begin{thm}\label{exponent}
+We have $1<p<2$ at every coupling. In other words, $v_s/n$ is strictly increasing in $n$ and $v_s/n^2$ is strictly decreasing.
+\end{thm}
+
+\begin{proof}
+The inequality $p\geq1$ is Theorem~\ref{mono}, and its proof shows that the derivative does not vanish. For the other one, let $\vartheta=n\,d/dn$ and $a=\vartheta(\log v_c)$. We have $a<1$, because $v_c/n$ is strictly decreasing. We apply $\vartheta$ to $v_c^2=v_s^2+h(1+p)v_s$ and we get
+\[
+ 2av_c^2=2pv_s^2+hp(1+p)v_s+hv_s\,\vartheta p .
+\]
+Here $h(1+p)v_s=v_c^2-v_s^2$, therefore
+\[
+ hv_s\,\vartheta p=(2a-p)v_c^2-pv_s^2 .
+\]
+If $p\geq2$ at some density $n_1$, then the right side is negative, so $p$ is strictly decreasing near $n_1$. It follows that $p>2$ for all $n<n_1$, and that $p$ increases when $n$ decreases to $0$. So its limit at $n=0$ is larger than $2$. But $v_s$ is an analytic function of $n$ near $0$, by the proof of Proposition~\ref{strong}, and its first term is a multiple of $n^2$. So the limit is $2$, which is a contradiction.
+\end{proof}
+
+The proof of $p<2$ uses only the law and the first half of Theorem~\ref{B}. So it does not need Proposition~\ref{ineq}, and it will work in a more general situation. The next table contains some values of the exponent, computed with \texttt{speeds.py}.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$\gamma$&$0.1$&$1$&$2$&$5$&$10$&$20$&$100$\\
+\hline
+$p$&$1.0101$&$1.0998$&$1.1929$&$1.4135$&$1.6231$&$1.7924$&$1.9579$\\
+\hline
+\end{tabular}
+\end{center}
+
+Now we can estimate $v_s$ in terms of $v_c$.
+
+\begin{cor}\label{sand}
+With $h=g/\pi\hbar$, we have
+\[
+ \sqrt{v_c^2+\frac94h^2}-\frac32h<v_s<\sqrt{v_c^2+h^2}-h ,\qquad v_s>v_c-h
+\]
+for every density.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{exponent} we have $2hv_s<v_c^2-v_s^2<3hv_s$. We solve the $2$ quadratic inequalities. The last bound was obtained in Section 3, from $\tau<1$.
+\end{proof}
+
+For weak repulsion the upper bound is $v_c-h+h^2/2v_c$, up to terms of higher order. It differs from the lower bound $v_c-h$ by $h^2/2v_c$, so the 2 bounds determine the term with $h$ in $v_s$. For strong repulsion the first lower bound is sharp, since both sides are equivalent to $v_c^2/3h$. The picture shows the bounds, with $v_F$ as unit.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=3.2cm,>=stealth,font=\small]
+\draw[->] (-1.05,0)--(3.25,0) node[right] {$\gamma$}; \draw[->] (-1,0)--(-1,1.15) node[left] {$v/v_F$};
+\foreach \x/\t in {-1/0.1,0/1,1/10,2/100,3/1000} \draw (\x,.02)--(\x,-.02) node[below] {$\t$};
+\foreach \y/\t in {.5/0.5,1/1} \draw (-.97,\y)--(-1.03,\y) node[left] {$\t$};
+\draw[blue,very thick] plot coordinates {(-1.000,0.9899) (-0.929,0.9881) (-0.857,0.9860) (-0.786,0.9835) (-0.714,0.9806) (-0.643,0.9772) (-0.571,0.9732) (-0.500,0.9685) (-0.429,0.9630) (-0.357,0.9565) (-0.286,0.9490) (-0.214,0.9401) (-0.143,0.9299) (-0.071,0.9179) (0.000,0.9041) (0.071,0.8882) (0.143,0.8699) (0.214,0.8489) (0.286,0.8251) (0.357,0.7982) (0.429,0.7681) (0.500,0.7347) (0.571,0.6983) (0.643,0.6589) (0.714,0.6169) (0.786,0.5731) (0.857,0.5279) (0.929,0.4823) (1.000,0.4370) (1.071,0.3930) (1.143,0.3508) (1.214,0.3110) (1.286,0.2741) (1.357,0.2402) (1.429,0.2096) (1.500,0.1821) (1.571,0.1576) (1.643,0.1361) (1.714,0.1171) (1.786,0.1006) (1.857,0.0862) (1.929,0.0738) (2.000,0.0631) (2.071,0.0539) (2.143,0.0459) (2.214,0.0392) (2.286,0.0334) (2.357,0.0284) (2.429,0.0241) (2.500,0.0205) (2.571,0.0175) (2.643,0.0148) (2.714,0.0126) (2.786,0.0107) (2.857,0.0091) (2.929,0.0077) (3.000,0.0065)};
+\draw[magenta,thick,dashed] plot coordinates {(-1.000,0.9900) (-0.929,0.9883) (-0.857,0.9862) (-0.786,0.9838) (-0.714,0.9810) (-0.643,0.9777) (-0.571,0.9739) (-0.500,0.9694) (-0.429,0.9643) (-0.357,0.9583) (-0.286,0.9514) (-0.214,0.9435) (-0.143,0.9344) (-0.071,0.9241) (0.000,0.9124) (0.071,0.8991) (0.143,0.8843) (0.214,0.8678) (0.286,0.8496) (0.357,0.8295) (0.429,0.8074) (0.500,0.7833) (0.571,0.7571) (0.643,0.7285) (0.714,0.6974) (0.786,0.6636) (0.857,0.6270) (0.929,0.5879) (1.000,0.5466) (1.071,0.5037) (1.143,0.4599) (1.214,0.4162) (1.286,0.3735) (1.357,0.3326) (1.429,0.2940) (1.500,0.2584) (1.571,0.2258) (1.643,0.1964) (1.714,0.1702) (1.786,0.1470) (1.857,0.1265) (1.929,0.1087) (2.000,0.0932) (2.071,0.0798) (2.143,0.0682) (2.214,0.0582) (2.286,0.0496) (2.357,0.0423) (2.429,0.0360) (2.500,0.0307) (2.571,0.0261) (2.643,0.0222) (2.714,0.0189) (2.786,0.0160) (2.857,0.0136) (2.929,0.0116) (3.000,0.0098)};
+\draw[brown,thick,dashed] plot coordinates {(-1.000,0.9801) (-0.929,0.9767) (-0.857,0.9726) (-0.786,0.9679) (-0.714,0.9624) (-0.643,0.9560) (-0.571,0.9485) (-0.500,0.9399) (-0.429,0.9299) (-0.357,0.9185) (-0.286,0.9054) (-0.214,0.8906) (-0.143,0.8737) (-0.071,0.8549) (0.000,0.8338) (0.071,0.8106) (0.143,0.7853) (0.214,0.7580) (0.286,0.7288) (0.357,0.6981) (0.429,0.6660) (0.500,0.6330) (0.571,0.5992) (0.643,0.5649) (0.714,0.5301) (0.786,0.4950) (0.857,0.4596) (0.929,0.4241) (1.000,0.3887) (1.071,0.3537) (1.143,0.3195) (1.214,0.2866) (1.286,0.2553) (1.357,0.2260) (1.429,0.1989) (1.500,0.1741) (1.571,0.1518) (1.643,0.1317) (1.714,0.1140) (1.786,0.0983) (1.857,0.0846) (1.929,0.0726) (2.000,0.0622) (2.071,0.0532) (2.143,0.0455) (2.214,0.0388) (2.286,0.0331) (2.357,0.0282) (2.429,0.0240) (2.500,0.0204) (2.571,0.0174) (2.643,0.0148) (2.714,0.0126) (2.786,0.0107) (2.857,0.0091) (2.929,0.0077) (3.000,0.0065)};
+\begin{scope}\clip (-1,0) rectangle (3,1.1); \draw[brown,thick,densely dotted] plot coordinates {(-1.000,0.9898) (-0.929,0.9880) (-0.857,0.9858) (-0.786,0.9833) (-0.714,0.9802) (-0.643,0.9767) (-0.571,0.9725) (-0.500,0.9675) (-0.429,0.9615) (-0.357,0.9545) (-0.286,0.9462) (-0.214,0.9363) (-0.143,0.9245) (-0.071,0.9105) (0.000,0.8938) (0.071,0.8738) (0.143,0.8498) (0.214,0.8210) (0.286,0.7863) (0.357,0.7443) (0.429,0.6932) (0.500,0.6310) (0.571,0.5550) (0.643,0.4616) (0.714,0.3469) (0.786,0.2058) (0.857,0.0323) (0.929,-0.1806)};\end{scope}
+\node[blue] at (.33,.62) {$v_s$}; \draw[->] (1.35,.85)--(.82,.67); \node[magenta,right] at (1.35,.87) {upper bound}; \node[brown] at (-.35,.72) {lower bounds};
+\end{tikzpicture}
+\end{center}
+
+An experiment measures the 2 speeds, and the coupling is usually computed from the scattering length and from the shape of the tube. The sounds allow a test of this computation. In principle they contain all the information.
+
+\begin{prop}\label{inverse}
+Let $v_c>v_s>0$. There is a single pair $(n,g)$ such that these are the speeds of the $2$ sounds at the density $n$ and with the coupling $g$.
+\end{prop}
+
+\begin{proof}
+By Theorem~\ref{B} the ratio $w/u$ of the normalized speeds is a continuous and strictly decreasing function of $\gamma$, from $1$ to $0$. So there is a single $\gamma$ with $w(\gamma)/u(\gamma)=v_s/v_c$. Then $n=2mv_c/\pi\hbar u(\gamma)$ and $g=\hbar^2\gamma n/m$.
+\end{proof}
+
+For this we have to solve the integral equation. The next result is weaker, but it is explicit. Together with the proposition it proves Theorem~\ref{C}. We formulate it in terms of $c=mg/\hbar^2$, which is the inverse of a length.
+
+\begin{thm}\label{coupling}
+The speeds determine the number $c=mg/\hbar^2$ within the bounds
+\[
+ \frac{\pi m}\hbar\max\left(v_c-v_s\,,\ \frac{v_c^2-v_s^2}{3v_s}\right)<c<\frac{\pi m}\hbar\cdot\frac{v_c^2-v_s^2}{2v_s} ,
+\]
+and the quotient of the upper bound by the lower bound is at most $\frac32$.
+\end{thm}
+
+\begin{proof}
+The bounds follow from Corollary~\ref{sand}, since $h=\hbar c/\pi m$. The second lower bound is $\frac23$ of the upper bound.
+\end{proof}
+
+When the 2 speeds are close to each other, the quotient of the bounds is $(v_c+v_s)/2v_s$, which is close to 1. No density appears in these bounds. With the average of the speeds, which gives $v_F$ up to $1.3$ percent if we believe in Conjecture~\ref{meanc}, we get an explicit estimate for the density too. On the other hand, when the speeds are very close, the experimental error of their difference will dominate.
+
+\section{More than 2 spin states}
+
+Some atoms have more spin states. For $^{173}$Yb there are 6, and the interactions between them are all equal. In the experiment~\cite{Pg} the atoms were on a line and the number of states was changed from 1 to 6. For $^6$Li there are 3 states which are used in practice, but their interactions are in general different.
+
+We consider $\kappa\geq2$ states, with densities $n/\kappa$ and with the same coupling $g$ between any 2 of them. The Fermi speed is now $v_F=2\pi n/\kappa$, in the units $\hbar=2m=1$. Sutherland~\cite{Su} found the analogue of the equations of Yang and Gaudin, with $\kappa-1$ families of auxiliary rapidities. In the balanced ground state all of them can be eliminated by a Fourier transform, and we get the equation of Theorem~\ref{one} with the kernel $R$ replaced by $R_\kappa$, where
+\[
+ \widehat R_\kappa(\omega)=e^{-c|\omega|/2}\,\frac{\sinh\frac{(\kappa-1)c\omega}2}{\sinh\frac{\kappa c\omega}2} .
+\]
+The energies of the spin waves are integrals of $\varepsilon$ against kernels $s_j$, with the Fourier transforms $\sinh\frac{(\kappa-j)c\omega}2/\sinh\frac{\kappa c\omega}2$ and with $j=1,\ldots,\kappa-1$. With $\alpha=2\pi/\kappa c$ the inverse transforms are
+\[
+ s_j(x)=\frac1{\kappa c}\cdot\frac{\sin(\pi j/\kappa)}{\cosh(\alpha x)-\cos(\pi j/\kappa)} .
+\]
+All of them are positive and decrease as $e^{-\alpha|x|}$. The constant in front of the exponential is the same for the energy and for the density of the spin rapidities, and it cancels in the speed. This explains why all the spin waves have the same speed, see~\cite{JHG}. It is given by the formula of Theorem~\ref{two}, with $\pi$ replaced by $\alpha$.
+
+\begin{thm}\label{kappa}
+For $\kappa$ spin states, in the units $\hbar=2m=1$, we have
+\[
+ v_c^2-v_s^2=\frac{\kappa c}\pi\cdot\frac{\partial(nv_s)}{\partial n} .
+\]
+Moreover $v_c/n$ is strictly decreasing in $n$ and $v_s/n^2$ is strictly decreasing in $n$.
+\end{thm}
+
+\begin{proof}
+The kernel $R_\kappa=a_1*s_1$ is positive, and its integral is $\frac{\kappa-1}\kappa<1$. So everything in Section 2 applies. The proofs in Section 3 use only that the kernel depends on $k-q$, and Proposition~\ref{sys} holds with $\pi$ replaced by $\alpha$ in the equations of $F$ and $G$, and with $n'=Z^2/\pi$ as before. We follow the proof of Theorem~\ref{closed}. The relations are
+\[
+ (ZG)'=\alpha ZF=\frac\alpha2S' ,\qquad T=\frac2\alpha\left(EF-\frac2\alpha ZG\right) ,
+\]
+and therefore $v_s=v_cF/G-2/\alpha$. In the proof of Theorem~\ref{law} we get $d\varphi/dn=\alpha\pi(Z^{-4}-\varphi^2)$, with $\varphi=(v_s+\frac2\alpha)/2\pi n$. The final formula has the coefficient $\frac2\alpha=\frac{\kappa c}\pi$. The function $v_c/n=2\pi/Z^2$ is decreasing because $r>0$, and for $v_s/n^2$ we apply the proof of the inequality $p<2$ in Theorem~\ref{exponent}.
+\end{proof}
+
+In the usual units the coefficient is $\kappa g/2\pi\hbar$, which is Theorem~\ref{D}. We tested the law with \texttt{law.py} also for $\kappa=3$ and $\kappa=6$, with the same precision as before. It remains to look at a large number of states. For $\kappa\to\infty$ the function $\widehat R_\kappa$ tends to $e^{-c|\omega|}$, which is the kernel of Lieb and Liniger. This is the observation of Yang and You~\cite{YY}: the fermions with many spin states behave as bosons without spin. The spin waves become slow at the same time, as noticed in~\cite{JHG}. We compute here the exact limit of $\kappa v_s$, for a fixed coupling.
+
+\begin{prop}\label{limit}
+When $\kappa\to\infty$ at fixed $Q$ and $c$, the numbers $n$ and $v_c$ tend to the density and to the sound speed of the Bose gas, and
+\[
+ \kappa v_s\to\frac{2\pi P}{cn} ,
+\]
+where $P$ is the pressure of the Bose gas. The derivatives with respect to $Q$ converge too, and the law becomes $v_c^2=2\,\partial P/\partial n$.
+\end{prop}
+
+\begin{proof}
+With $t=e^{-c|\omega|}$ we have $\widehat R_\kappa=(t-t^\kappa)/(1-t^\kappa)$, and $\widehat R_\infty=t$, so that
+\[
+ \widehat R_\infty-\widehat R_\kappa=\frac{t^\kappa(1-t)}{1-t^\kappa} .
+\]
+The integrals of this function and of its product with $|\omega|$ are of order $\kappa^{-2}$ and $\kappa^{-3}$. So $R_\kappa$ and its derivative converge uniformly. We write the integral equation on the fixed interval $[-1,1]$, with the kernel $QR_\kappa(Q(s-s'))$. The norm of the limit operator is less than $1$, uniformly for $Q$ in a compact set, therefore the dressed functions and their derivatives with respect to $Q$ converge, locally uniformly. In the formula for $v_s$ we have $\alpha\to0$, so that $\sinh\alpha k$ is equivalent to $\alpha k$ and $\cosh\alpha k$ tends to $1$. The denominator tends to $2\pi n$, and the numerator is equivalent to $\alpha\int k\varepsilon'(k)\,dk=-\alpha\int\varepsilon(k)\,dk$. The pressure is $P=-\frac1{2\pi}\int\varepsilon$, therefore $v_s$ is equivalent to $\alpha P/n=2\pi P/\kappa cn$, together with the derivatives. In the law $v_s^2$ tends to $0$, and the right side tends to $\frac c\pi\cdot\frac{2\pi}c\cdot\frac{\partial P}{\partial n}$. Since $n'=Z^2/\pi$ is positive, we can use $n$ as a variable.
+\end{proof}
+
+In the usual units $v_c^2=2\,\partial P/\partial n$ is the formula $mv_c^2=\partial P/\partial n$. So the law of 2 sounds is a deformation of this formula, with the parameter $1/\kappa$. The picture shows the 2 speeds for $\kappa=2,3,6$, divided by the Fermi speed. For strong repulsion $v_c/v_F$ tends to $\kappa$.
+
+\begin{center}
+\begin{tikzpicture}[x=2.6cm,y=.8cm,>=stealth,font=\small]
+\draw[->] (-1.05,0)--(3.25,0) node[right] {$\gamma$}; \draw[->] (-1,0)--(-1,6.6) node[left] {$v/v_F$};
+\foreach \x/\t in {-1/0.1,0/1,1/10,2/100,3/1000} \draw (\x,.08)--(\x,-.08) node[below] {$\t$};
+\foreach \y in {1,2,3,4,5,6} \draw (-.97,\y)--(-1.03,\y) node[left] {$\y$};
+\draw[magenta,very thick] plot coordinates {(-1.000,1.1418) (-0.929,1.1653) (-0.857,1.1923) (-0.786,1.2234) (-0.714,1.2589) (-0.643,1.2995) (-0.571,1.3455) (-0.500,1.3975) (-0.429,1.4560) (-0.357,1.5216) (-0.286,1.5947) (-0.214,1.6758) (-0.143,1.7654) (-0.071,1.8638) (0.000,1.9714) (0.071,2.0886) (0.143,2.2156) (0.214,2.3524) (0.286,2.4992) (0.357,2.6558) (0.429,2.8219) (0.500,2.9969) (0.571,3.1799) (0.643,3.3695) (0.714,3.5639) (0.786,3.7610) (0.857,3.9580) (0.929,4.1521) (1.000,4.3404) (1.071,4.5204) (1.143,4.6897) (1.214,4.8468) (1.286,4.9906) (1.357,5.1207) (1.429,5.2372) (1.500,5.3406) (1.571,5.4317) (1.643,5.5115) (1.714,5.5810) (1.786,5.6412) (1.857,5.6932) (1.929,5.7380) (2.000,5.7765) (2.071,5.8096) (2.143,5.8378) (2.214,5.8620) (2.286,5.8826) (2.357,5.9001) (2.429,5.9151) (2.500,5.9279) (2.571,5.9387) (2.643,5.9480) (2.714,5.9558) (2.786,5.9625) (2.857,5.9681) (2.929,5.9730) (3.000,5.9771)}; \draw[blue,very thick] plot coordinates {(-1.000,0.9719) (-0.929,0.9673) (-0.857,0.9620) (-0.786,0.9560) (-0.714,0.9492) (-0.643,0.9415) (-0.571,0.9329) (-0.500,0.9232) (-0.429,0.9125) (-0.357,0.9006) (-0.286,0.8875) (-0.214,0.8731) (-0.143,0.8575) (-0.071,0.8405) (0.000,0.8220) (0.071,0.8021) (0.143,0.7806) (0.214,0.7576) (0.286,0.7329) (0.357,0.7064) (0.429,0.6781) (0.500,0.6480) (0.571,0.6162) (0.643,0.5825) (0.714,0.5474) (0.786,0.5109) (0.857,0.4735) (0.929,0.4356) (1.000,0.3977) (1.071,0.3605) (1.143,0.3244) (1.214,0.2899) (1.286,0.2574) (1.357,0.2273) (1.429,0.1996) (1.500,0.1745) (1.571,0.1519) (1.643,0.1318) (1.714,0.1139) (1.786,0.0982) (1.857,0.0845) (1.929,0.0725) (2.000,0.0622) (2.071,0.0532) (2.143,0.0454) (2.214,0.0388) (2.286,0.0331) (2.357,0.0282) (2.429,0.0240) (2.500,0.0204) (2.571,0.0174) (2.643,0.0148) (2.714,0.0126) (2.786,0.0107) (2.857,0.0091) (2.929,0.0077) (3.000,0.0065)};
+\draw[magenta,thick,dashed] plot coordinates {(-1.000,1.0299) (-0.929,1.0352) (-0.857,1.0414) (-0.786,1.0486) (-0.714,1.0570) (-0.643,1.0669) (-0.571,1.0784) (-0.500,1.0918) (-0.429,1.1074) (-0.357,1.1255) (-0.286,1.1463) (-0.214,1.1704) (-0.143,1.1980) (-0.071,1.2295) (0.000,1.2653) (0.071,1.3059) (0.143,1.3514) (0.214,1.4023) (0.286,1.4586) (0.357,1.5205) (0.429,1.5879) (0.500,1.6605) (0.571,1.7381) (0.643,1.8198) (0.714,1.9049) (0.786,1.9921) (0.857,2.0800) (0.929,2.1672) (1.000,2.2523) (1.071,2.3337) (1.143,2.4104) (1.214,2.4816) (1.286,2.5467) (1.357,2.6056) (1.429,2.6582) (1.500,2.7049) (1.571,2.7459) (1.643,2.7818) (1.714,2.8130) (1.786,2.8400) (1.857,2.8633) (1.929,2.8833) (2.000,2.9005) (2.071,2.9152) (2.143,2.9278) (2.214,2.9386) (2.286,2.9478) (2.357,2.9556) (2.429,2.9623) (2.500,2.9679) (2.571,2.9728) (2.643,2.9769) (2.714,2.9804) (2.786,2.9833) (2.857,2.9859) (2.929,2.9880) (3.000,2.9898)}; \draw[blue,thick,dashed] plot coordinates {(-1.000,0.9850) (-0.929,0.9824) (-0.857,0.9793) (-0.786,0.9757) (-0.714,0.9715) (-0.643,0.9666) (-0.571,0.9609) (-0.500,0.9543) (-0.429,0.9466) (-0.357,0.9377) (-0.286,0.9275) (-0.214,0.9158) (-0.143,0.9025) (-0.071,0.8873) (0.000,0.8703) (0.071,0.8511) (0.143,0.8298) (0.214,0.8062) (0.286,0.7802) (0.357,0.7520) (0.429,0.7213) (0.500,0.6884) (0.571,0.6533) (0.643,0.6162) (0.714,0.5774) (0.786,0.5372) (0.857,0.4962) (0.929,0.4549) (1.000,0.4138) (1.071,0.3737) (1.143,0.3351) (1.214,0.2984) (1.286,0.2641) (1.357,0.2325) (1.429,0.2036) (1.500,0.1776) (1.571,0.1542) (1.643,0.1335) (1.714,0.1152) (1.786,0.0992) (1.857,0.0852) (1.929,0.0730) (2.000,0.0625) (2.071,0.0535) (2.143,0.0456) (2.214,0.0389) (2.286,0.0332) (2.357,0.0283) (2.429,0.0241) (2.500,0.0205) (2.571,0.0174) (2.643,0.0148) (2.714,0.0126) (2.786,0.0107) (2.857,0.0091) (2.929,0.0077) (3.000,0.0065)};
+\draw[magenta,thick,densely dotted] plot coordinates {(-1.000,1.0101) (-0.929,1.0119) (-0.857,1.0140) (-0.786,1.0165) (-0.714,1.0194) (-0.643,1.0228) (-0.571,1.0268) (-0.500,1.0315) (-0.429,1.0371) (-0.357,1.0436) (-0.286,1.0512) (-0.214,1.0600) (-0.143,1.0704) (-0.071,1.0824) (0.000,1.0964) (0.071,1.1127) (0.143,1.1314) (0.214,1.1529) (0.286,1.1775) (0.357,1.2054) (0.429,1.2369) (0.500,1.2718) (0.571,1.3103) (0.643,1.3520) (0.714,1.3965) (0.786,1.4430) (0.857,1.4907) (0.929,1.5385) (1.000,1.5856) (1.071,1.6309) (1.143,1.6737) (1.214,1.7135) (1.286,1.7499) (1.357,1.7827) (1.429,1.8120) (1.500,1.8379) (1.571,1.8606) (1.643,1.8805) (1.714,1.8977) (1.786,1.9125) (1.857,1.9254) (1.929,1.9363) (2.000,1.9458) (2.071,1.9538) (2.143,1.9607) (2.214,1.9666) (2.286,1.9716) (2.357,1.9759) (2.429,1.9795) (2.500,1.9826) (2.571,1.9852) (2.643,1.9874) (2.714,1.9893) (2.786,1.9909) (2.857,1.9923) (2.929,1.9935) (3.000,1.9945)}; \draw[blue,thick,densely dotted] plot coordinates {(-1.000,0.9899) (-0.929,0.9881) (-0.857,0.9860) (-0.786,0.9835) (-0.714,0.9806) (-0.643,0.9772) (-0.571,0.9732) (-0.500,0.9685) (-0.429,0.9630) (-0.357,0.9565) (-0.286,0.9490) (-0.214,0.9401) (-0.143,0.9299) (-0.071,0.9179) (0.000,0.9041) (0.071,0.8882) (0.143,0.8699) (0.214,0.8489) (0.286,0.8251) (0.357,0.7982) (0.429,0.7681) (0.500,0.7347) (0.571,0.6983) (0.643,0.6589) (0.714,0.6169) (0.786,0.5731) (0.857,0.5279) (0.929,0.4823) (1.000,0.4370) (1.071,0.3930) (1.143,0.3508) (1.214,0.3110) (1.286,0.2741) (1.357,0.2402) (1.429,0.2096) (1.500,0.1821) (1.571,0.1576) (1.643,0.1361) (1.714,0.1171) (1.786,0.1006) (1.857,0.0862) (1.929,0.0738) (2.000,0.0631) (2.071,0.0539) (2.143,0.0459) (2.214,0.0392) (2.286,0.0334) (2.357,0.0284) (2.429,0.0241) (2.500,0.0205) (2.571,0.0175) (2.643,0.0148) (2.714,0.0126) (2.786,0.0107) (2.857,0.0091) (2.929,0.0077) (3.000,0.0065)};
+\node at (2.6,5.45) {$\kappa=6$}; \node at (2.6,3.35) {$\kappa=3$}; \node at (2.6,2.35) {$\kappa=2$};
+\end{tikzpicture}
+\end{center}
+
+What about the other results? The analogue of Proposition~\ref{ineq} is the inequality $4rq(\sqrt{1+q^2}+1)<\alpha$, with $q=\frac\alpha2v_c$ and $c=1$. The resolvent of $R_\kappa$ on the line is a sum of $\kappa-1$ Cauchy densities, with the parameters $1,2,\ldots,\kappa-1$. But our estimates are not sufficient for $\kappa\geq3$. If the inequality is true, then $v_s/v_F$ is decreasing in $\gamma$, with the same proof. The average speed should now give the weight $\kappa-1$ to the spin, since there are $\kappa-1$ kinds of spin waves. The table contains the numerical results from \texttt{bounds.py}. The second column is the maximum of $4rq(\sqrt{1+q^2}+1)/\alpha$, and the third one is the maximum of the average speed $(v_c+(\kappa-1)v_s)/\kappa v_F$, which is attained at the value of $\gamma$ in the last column.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$\kappa$&inequality&average speed&at $\gamma$\\
+\hline
+$2$&$0.5689$&$1.01228$&$15.1$\\
+\hline
+$3$&$0.7271$&$1.02703$&$12.1$\\
+\hline
+$4$&$0.8006$&$1.03873$&$10.6$\\
+\hline
+$6$&$0.8706$&$1.05504$&$9.0$\\
+\hline
+$10$&$0.9241$&$1.07300$&$7.6$\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{conjecture}\label{kapc}
+For every $\kappa\geq2$ the ratio $v_s/v_F$ is strictly decreasing in $\gamma$, and the average speed is larger than $v_F$, that is, $v_c+(\kappa-1)v_s>\kappa v_F$.
+\end{conjecture}
+
+The average speed in our computations is above $v_F$ for all the values of $\kappa$ in the table. The first part of the conjecture is a theorem for $\kappa=2$.
+
+\section{Spin waves in a trap}
+
+In the experiments the tube has a finite length, because of a weak trap along its axis. Let $V(x)$ be the potential of the trap, which we take even, smooth, and increasing for $x>0$. The repulsion is $g>0$, as before. In the local density approximation the gas near the point $x$ is regarded as a uniform gas with the chemical potential $\mu(n(x))=\mu_0-V(x)$. The cloud is an interval $[-R,R]$, with $V(R)=\mu_0$, and the speeds become functions $v_c(x)$ and $v_s(x)$. We assume that the force $f=V'(R)$ at the edge is not $0$, as for a harmonic trap. For the 2-component gas this was studied by Recati, Fedichev, Zwerger and Zoller~\cite{RFZ}.
+
+The law has a version inside the trap. The profile $n(x)$ can be measured with a camera, and we do not need to know the chemical potential.
+
+\begin{prop}\label{profile}
+In the local density approximation we have
+\[
+ \frac g{\pi\hbar}\,(nv_s)'+v_s^2\,n'=-\frac{nV'}m ,
+\]
+where the primes are derivatives with respect to $x$. For $g$ and $V$ given, the speed of the spin sound at every point is determined by the profile $n(x)$ between this point and the edge.
+\end{prop}
+
+\begin{proof}
+We have $mv_c^2=n\,d\mu/dn$. The derivative of $\mu(n(x))=\mu_0-V(x)$ gives $mv_c^2\,n'=-nV'$. We multiply the law by $n'$ and we use this formula. By Theorem~\ref{linear} there is a single solution $v_s$ which tends to $0$ at the edge. The other solutions tend to $-g/\pi\hbar$.
+\end{proof}
+
+We tested this with the program \texttt{trap.py}. For a harmonic trap we computed the profile, and we solved the equation from the edge to the center, using only the profile, the trap and the coupling. With $\sqrt{\mu_0-V}$ as a coordinate the equation is smooth at the edge. We found the same speed at the center as from the integral equation, with 6 digits.
+
+Consider now small waves. The density wave is described by the usual hydrodynamics. For the spin, let $\eta=n_\uparrow-n_\downarrow$, and let $j$ be the current of $\eta$. The energy of a small $\eta$ is $\frac{\pi\hbar}4v_s\eta^2$ per unit length, and by the $SU_2$ symmetry the energy of a current is $\frac{\pi\hbar}{4v_s}j^2$. This means that the parameter of Luttinger for the spin is constant along the trap. The equations are
+\[
+ \partial_t\eta+\partial_xj=0 ,\qquad \partial_tj+v_s\,\partial_x(v_s\eta)=0 .
+\]
+Therefore the function $\eta v_s$ satisfies the wave equation $\partial_t^2\psi=v_s\partial_x(v_s\partial_x\psi)$. With the time coordinate
+\[
+ T(x)=\int_0^x\frac{dy}{v_s(y)}
+\]
+this is the equation $\partial_t^2\psi=\partial_T^2\psi$ of a uniform string. The waves travel without any reflection, and the only question is the length of the string.
+
+\begin{thm}\label{trap}
+In the local density approximation, with $f=V'(R)>0$, we have
+\[
+ v_s(x)=\lambda(R-x)+O\left((R-x)^{3/2}\right) ,\qquad \lambda=\frac{2\pi f}{3\hbar c} ,
+\]
+when $x\to R$. So $T(x)$ tends to infinity, and the distance between a spin wave and the edge is equivalent to a constant multiplied by $e^{-\lambda t}$. The closure of the operator $-(v_s\partial_x)^2$, defined on the smooth functions with compact support in $(-R,R)$, is selfadjoint on $L^2([-R,R],dx/v_s)$. It has the spectrum $[0,\infty)$, absolutely continuous and without eigenvalues.
+\end{thm}
+
+\begin{proof}
+Near the edge the density is small, so the repulsion is strong. In the units $\hbar=2m=1$ we have $\mu=\pi^2n^2(1+O(n))$ and $v_s=\frac{2\pi^3}{3c}n^2(1+O(n))$, by Proposition~\ref{strong}. Let $d=R-x$. Since $\mu=V(R)-V(x)=fd+O(d^2)$, the density is of order $\sqrt d$, and $v_s=\frac{2\pi}{3c}fd+O(d^{3/2})$. In the usual units $\mu$ is multiplied by $\hbar^2/2m$ and the speed by $\hbar/2m$, which gives $\lambda=2\pi f/3\hbar c$. So $1/v_s$ is $1/\lambda d$ plus an integrable function, and $T(x)+\frac1\lambda\log d$ has a finite limit at the edge. This proves the statements about the time. The change of variable $T$ maps $(-R,R)$ onto $\mathbb R$, and the operator becomes $-\partial_T^2$ on $L^2(\mathbb R)$.
+\end{proof}
+
+So the approximation gives no normal modes for the spin. Of course there are generalized standing waves, as $\cos(kT)$, but they are not square integrable. For wave equations with a variable speed see also~\cite{Mo}.
+
+The assumption about $f$ is necessary. If $V(x)-V(R)=(x^2-R^2)^3$, for instance, then $f=0$, the density is of order $d^{3/2}$, and $v_c$ and $v_s$ are of order $d^{3/2}$ and $d^3$. In this case even the wave of density needs an infinite time.
+
+For the density and $f>0$ the situation is different. Near the edge $v_c$ is equivalent to a multiple of $\sqrt d$, and the integral of $1/v_c$ converges. Let $\delta n$ be the change of the density, let $U=\mu'(n)\,\delta n$, and let $s$ be the time coordinate defined by $v_c$. The linear equations of hydrodynamics give
+\[
+ \partial_t^2U=\frac1a\,\partial_s(a\,\partial_sU) ,\qquad a=\frac n{v_c} .
+\]
+The variable $s$ is in a finite interval, and the function $a$ is positive up to the ends. No atoms leave the cloud, so $a\,\partial_sU=0$ at the ends. Therefore the spectrum is discrete, and there are standing waves of density. The simplest one is the oscillation of the whole cloud in a harmonic trap. This proves Theorem~\ref{E}.
+
+The next picture is for the harmonic trap of Section 10, with the strongest repulsion in the table there. On the left we have the density and the 2 speeds along the cloud. On the right 2 signals start at the center at the time 0. The wave of density is reflected at the edge, and the wave of spin gets closer and closer to the edge. The speeds are in units of 100 mm/s, and the time is multiplied by the frequency $\omega$ of the trap. The wave of density arrives at the edge at $\omega t=1.70$. The curves in this picture, and in the other ones, were computed with the program \texttt{figures.py}.
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,font=\small]
+\begin{scope}[x=5.6cm,y=3.6cm]
+\draw[->] (0,0)--(1.1,0) node[right] {$x/R$}; \draw[->] (0,0)--(0,1.12);
+\foreach \x/\t in {0/0,.5/0.5,1/1} \draw (\x,.02)--(\x,-.02) node[below] {$\t$};
+\draw[black,thick,dashed] plot coordinates {(0.000,1.0000) (0.040,0.9990) (0.080,0.9961) (0.120,0.9912) (0.160,0.9843) (0.200,0.9754) (0.240,0.9644) (0.280,0.9514) (0.320,0.9362) (0.360,0.9188) (0.400,0.8991) (0.440,0.8770) (0.480,0.8524) (0.520,0.8252) (0.560,0.7952) (0.600,0.7622) (0.640,0.7259) (0.680,0.6861) (0.720,0.6422) (0.760,0.5938) (0.800,0.5401) (0.840,0.4798) (0.880,0.4109) (0.920,0.3298) (0.960,0.2267) (0.975,0.1763) (0.990,0.1088) (0.996,0.0676) (1.000,0.0000)};
+\draw[magenta,very thick] plot coordinates {(0.000,0.5770) (0.040,0.5765) (0.080,0.5751) (0.120,0.5728) (0.160,0.5696) (0.200,0.5654) (0.240,0.5603) (0.280,0.5542) (0.320,0.5470) (0.360,0.5388) (0.400,0.5295) (0.440,0.5190) (0.480,0.5073) (0.520,0.4942) (0.560,0.4797) (0.600,0.4637) (0.640,0.4460) (0.680,0.4262) (0.720,0.4043) (0.760,0.3797) (0.800,0.3518) (0.840,0.3197) (0.880,0.2817) (0.920,0.2348) (0.960,0.1704) (0.975,0.1365) (0.990,0.0878) (0.996,0.0561) (1.000,0.0000)}; \draw[blue,very thick] plot coordinates {(0.000,0.2958) (0.040,0.2954) (0.080,0.2942) (0.120,0.2922) (0.160,0.2895) (0.200,0.2859) (0.240,0.2816) (0.280,0.2764) (0.320,0.2704) (0.360,0.2635) (0.400,0.2558) (0.440,0.2471) (0.480,0.2375) (0.520,0.2270) (0.560,0.2154) (0.600,0.2028) (0.640,0.1891) (0.680,0.1742) (0.720,0.1581) (0.760,0.1407) (0.800,0.1218) (0.840,0.1013) (0.880,0.0792) (0.920,0.0551) (0.960,0.0289) (0.975,0.0184) (0.990,0.0075) (0.996,0.0030) (1.000,0.0000)};
+\node at (.72,.85) {$n/n_0$}; \node[magenta] at (.3,.64) {$v_c$}; \node[blue] at (.3,.2) {$v_s$};
+\end{scope}
+\begin{scope}[shift={(8.2,0)},x=4.6cm,y=.575cm]
+\draw[->] (0,0)--(1.12,0) node[right] {$x/R$}; \draw[->] (0,0)--(0,6.9) node[right] {$\omega t$};
+\foreach \x/\t in {0/0,.5/0.5,1/1} \draw (\x,.12)--(\x,-.12) node[below] {$\t$};
+\foreach \y in {2,4,6} \draw (.015,\y)--(-.015,\y) node[left] {$\y$};
+\draw[black!40] (1,0)--(1,6.2);
+\draw[magenta,very thick] plot coordinates {(0.000,0.0000) (0.078,0.0868) (0.156,0.1736) (0.233,0.2604) (0.309,0.3472) (0.383,0.4339) (0.454,0.5206) (0.522,0.6072) (0.588,0.6937) (0.649,0.7800) (0.707,0.8662) (0.760,0.9521) (0.809,1.0376) (0.853,1.1227) (0.891,1.2073) (0.924,1.2912) (0.951,1.3743) (0.972,1.4564) (0.988,1.5376) (0.997,1.6178) (1.000,1.6968) (0.997,1.7759) (0.988,1.8561) (0.972,1.9372) (0.951,2.0194) (0.924,2.1025) (0.891,2.1864) (0.853,2.2710) (0.809,2.3561) (0.760,2.4416) (0.707,2.5275) (0.649,2.6137) (0.588,2.7000) (0.522,2.7865) (0.454,2.8731) (0.383,2.9598) (0.309,3.0465) (0.233,3.1333) (0.156,3.2201) (0.078,3.3069) (0.000,3.3937)}; \draw[blue,very thick] plot coordinates {(0.000,0.0000) (0.033,0.0707) (0.066,0.1414) (0.098,0.2125) (0.131,0.2839) (0.164,0.3558) (0.197,0.4284) (0.229,0.5018) (0.262,0.5762) (0.295,0.6517) (0.328,0.7286) (0.360,0.8070) (0.393,0.8872) (0.426,0.9696) (0.459,1.0543) (0.491,1.1418) (0.524,1.2325) (0.557,1.3270) (0.590,1.4258) (0.622,1.5299) (0.655,1.6401) (0.688,1.7579) (0.721,1.8849) (0.753,2.0236) (0.786,2.1772) (0.819,2.3509) (0.852,2.5527) (0.884,2.7969) (0.917,3.1119) (0.950,3.5705) (0.963,3.8375) (0.973,4.1007) (0.980,4.3611) (0.985,4.6193) (0.989,4.8758) (0.992,5.1310) (0.994,5.3851) (0.995,5.6384) (0.997,5.8911) (0.998,6.1433)};
+\node[magenta] at (.3,2.2) {density}; \node[blue] at (.7,4.4) {spin};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+The next table was computed with \texttt{arrival.py}, in the same example. It contains the time $\omega t$ when the 2 waves arrive at the point $x$.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+$x/R$&$0.25$&$0.5$&$0.75$&$0.9$&$0.99$&$0.999$\\
+\hline
+density&$0.28$&$0.58$&$0.93$&$1.23$&$1.55$&$1.65$\\
+\hline
+spin&$0.55$&$1.17$&$2.01$&$2.93$&$4.96$&$6.90$\\
+\hline
+\end{tabular}
+\end{center}
+
+Here $\lambda/\omega=1.204$. By Theorem~\ref{trap}, each new digit $9$ in $x/R$ should cost the time $\log(10)\,\omega/\lambda=1.91$ for the spin. The last 2 columns give $1.93$.
+
+Of course a spin wave does not travel forever. Near the edge the density is so small that the local density approximation fails, when the distance to the edge is comparable with the distance between the atoms. Also, any temperature is high for the spins there. So the theorem describes the first part of the motion, and the logarithm is cut at a certain point. What it predicts is a strong delay, so a clean oscillation of the spin along the cloud should not be expected. For a harmonic trap $f=m\omega^2R$ and the rate is
+\[
+ \frac\lambda\omega=\frac{2\pi}3\cdot\frac R{ca^2} ,\qquad a^2=\frac\hbar{m\omega} ,
+\]
+so the approach to the edge is slow when the repulsion is strong and the cloud is short.
+
+\section{The experiment at Rice}
+
+In the experiment of Senaratne and collaborators~\cite{Se} the atoms of $^6$Li are confined by 2 standing waves of light with wavelength $1.064\,\mu$m, which make an array of tubes. The frequency of the trap is $227.5$ kHz across the tube and $1.34$ kHz along it. The signal comes mainly from the tubes with about 30 atoms. The spin states are the first and the third one, and their scattering length $a$ is tuned from 0 to 500 Bohr radii. The waves are excited by 2 crossing laser beams, with a momentum $\hbar q$ given by $q=1.47\,\mu$m$^{-1}$. The frequencies of the beams can be chosen so that they act on the density or on the spin.
+
+The scattering length must be converted into the coupling on the line. By the theorem of Olshanii~\cite{O} we have
+\[
+ c=\frac{2a}{a_\perp^2}\cdot\frac1{1-1.0326\,a/a_\perp} ,\qquad a_\perp=\sqrt{\frac\hbar{m\omega_\perp}} .
+\]
+Here $a_\perp=85.9$ nm. For 500 Bohr radii the second factor is $1.47$, so this correction is important.
+
+We computed the state of a tube with 30 atoms at zero temperature, in the local density approximation, with \texttt{trap.py}. The table gives the radius $R$ of the cloud in $\mu$m, the density $n$ at the center in $\mu$m$^{-1}$, the coupling $\gamma$ at the center, and the speeds at the center in mm/s.
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline
+$a$ (Bohr radii)&$c$ ($\mu$m$^{-1}$)&$R$&$n$&$\gamma$&$v_F$&$v_c$&$v_s$&$(v_c+v_s)/2v_F$\\
+\hline
+$0$&$0$&$6.13$&$3.11$&$0$&$51.6$&$51.6$&$51.6$&$1$\\
+\hline
+$100$&$1.53$&$6.48$&$3.01$&$0.51$&$49.9$&$52.4$&$47.4$&$1.0000$\\
+\hline
+$200$&$3.28$&$6.80$&$2.90$&$1.13$&$48.1$&$53.3$&$42.9$&$1.0004$\\
+\hline
+$300$&$5.31$&$7.09$&$2.80$&$1.90$&$46.4$&$54.6$&$38.4$&$1.0012$\\
+\hline
+$400$&$7.69$&$7.35$&$2.70$&$2.84$&$44.9$&$56.0$&$33.9$&$1.0027$\\
+\hline
+$500$&$10.50$&$7.57$&$2.62$&$4.01$&$43.4$&$57.7$&$29.6$&$1.0048$\\
+\hline
+\end{tabular}
+\end{center}
+
+When the repulsion increases, the cloud becomes longer and its density decreases. So $v_c$ increases by only 12 percent, although $v_c/v_F$ increases by 33 percent. The spin sound loses 43 percent of its speed. In the whole range the average of the 2 speeds is equal to $v_F$, up to half a percent. This means that the 2 speeds move in opposite directions by almost the same amount, if we measure from the Fermi speed of the actual density.
+
+The bounds of Theorem~\ref{coupling} can be tested on these numbers. For 500 Bohr radii the number $\hbar c/\pi m$ is $35.3$ mm/s. From the 2 speeds we get the interval from $28.1$ to $41.5$. For 200 Bohr radii it is $11.0$ mm/s, and the interval is from $10.4$ to $11.7$. So for moderate repulsion the sounds give the coupling with an error of a few percent, without any information about the density or the tube.
+
+There are 3 reasons for caution before comparing these numbers with the measured frequencies.
+
+The first one is the momentum. The value of $q$ is about $0.2$ of the Fermi momentum $k_F$ of a tube with the highest occupation, and about $0.3$ of the value $k_F=\pi n/2=4.9\,\mu$m$^{-1}$ in the first line of the table. The speeds in this paper are slopes at $q=0$. At a finite $q$ the response is a peak with a certain width. The authors of~\cite{Se} had to go beyond the theory of Luttinger for a good description of the spectra. The curvature of the dispersion was needed for the density, and the scattering of the spins backwards was needed for the spin.
+
+The second one is the average. The signal is a sum over the points of a tube and over many tubes. The position of a peak is therefore not the speed at the center multiplied by $q$. The authors did the average in the local density approximation, starting from the equations of Yang and Gaudin. Some of the curves in~\cite{Se} are not monotone. So the experiment shows the trend of Theorem~\ref{B}, but it is not a test of the strict monotonicity for the uniform gas.
+
+The third one is the temperature, which was about 250 nK. We compare it with the energy $\hbar k_Fv_s$ of the spins. At the center of the tube this is 1930 nK without repulsion and 930 nK for 500 Bohr radii. The ratio is not very large, and it decreases along the tube.
+
+\begin{prop}\label{temp}
+When $\gamma\to\infty$ the energy $\hbar k_Fv_s$ is of order $n^3$, and $\hbar k_Fv_c$ is of order $n^2$. If the force at the edge of the cloud is not $0$, they are of order $(R-x)^{3/2}$ and $R-x$ near the edge. So at a temperature $T>0$ there is always a region near the edge where $k_BT$ is larger than these energies.
+\end{prop}
+
+\begin{proof}
+We have $k_F=\pi n/2$. By Proposition~\ref{strong} the speeds $v_s$ and $v_c$ are of order $n^2$ and $n$. Near the edge $n$ is of order $\sqrt{R-x}$.
+\end{proof}
+
+We take the last line of the table and the temperature 250 nK. The energy $\hbar k_Fv_s$ is equal to $k_BT$ at the distance $0.77R$ from the center, and about 12 percent of the atoms are further away. The corresponding energy for the density, $\hbar k_Fv_c$, is 1810 nK at the center. It is equal to $k_BT$ at the distance $0.92R$, and only 2.4 percent of the atoms are further away. So the spin is more sensitive to the temperature than the density. These numbers indicate where the approximation of zero temperature becomes doubtful, but they do not predict the signal. The loss of the spin waves with the temperature was observed by the same group in~\cite{CC}.
+
+We can now say which measurement would test the law. One needs a uniform tube, or a method that selects the center of the cloud. One needs also several densities, since the law contains a derivative.
+
+\begin{thm}\label{test}
+Suppose that the $2$ speeds are measured at $2$ densities $n_1<n_2$ for the same coupling. Then
+\[
+ \frac g{\pi\hbar}\left(n_2v_s(n_2)-n_1v_s(n_1)\right)=\int_{n_1}^{n_2}(v_c^2-v_s^2)\,dn ,
+\]
+and the function under the integral is increasing in $n$. So the left side is between $(n_2-n_1)(v_c^2-v_s^2)(n_1)$ and $(n_2-n_1)(v_c^2-v_s^2)(n_2)$.
+\end{thm}
+
+\begin{proof}
+The equality is the integral of the law. For the second statement we use the notations $r,y,q$ of Section 5, with $c=1$, and derivatives with respect to $Q$. We have $v_c'=2-4rv_c$, and $v_s=v_c/\tau-2/\pi$ gives $v_s'=2/\tau-\pi v_c(1-\tau^2)/\tau^2$. We replace $v_c=\frac2\pi q$ and $\tau=y/\sqrt{1+y^2}$, and with $s=q/y$ we find
+\[
+ \frac\pi8\,(v_c^2-v_s^2)'=\frac{(1+s^2)\sqrt{1+y^2}-2s}y-\frac{4rq^2}\pi .
+\]
+Since $2s\leq1+s^2$, the first term is at least $(\sqrt{1+y^2}-1)/y$. This is an increasing function of $y$, and $y>q$, so the first term is larger than $(\sqrt{1+q^2}-1)/q$. By Proposition~\ref{ineq} the last term is smaller than this number. So the derivative is positive.
+\end{proof}
+
+The 2 inequalities can be tested with 4 speeds and 2 densities, without any derivative. For the equality one needs the speeds at the intermediate densities. If the inequalities fail, then one of the assumptions is wrong in the experiment. This can be the temperature, the momentum, the average over the tubes, or the motion across the tube, and other measurements are needed in order to decide.
+
+\section{Programs and questions}
+
+We used 9 programs in Python, and we have mentioned them at the places where they are needed. The module \texttt{gas.py} contains the integral equation, for any number $\kappa$ of spin states. With it we have \texttt{speeds.py} for the tables in Sections 3 and 7, \texttt{law.py} for the exact formulas, \texttt{bounds.py} for the inequalities, \texttt{expansions.py} for weak and strong repulsion, \texttt{trap.py} for the cloud, \texttt{arrival.py} for the arrival times, and \texttt{figures.py} for the plots. Only \texttt{finite.py} is independent of the integral equation. These computations have no rigorous error bounds, and the theorems do not depend on them.
+
+We end with some questions. The first one is about the meaning of the law. Our proof uses the integral equation, and we do not know a proof which starts from the operator $H$.
+
+\begin{question}
+Is there a direct proof of the law, for instance from a symmetry of the gas? Is there a similar law for other solvable models with $2$ sounds, starting from the equations in~\cite{BBV}, such as the Hubbard model or the mixture of bosons and fermions in~\cite{CPR}?
+\end{question}
+
+In the Hubbard model the atoms live on a lattice, and the kernel is still a function of a difference, but in other variables. The equations of Section 3 use both the difference and the simple form of the functions $1$ and $2k$.
+
+\begin{question}
+What happens to the law when the $2$ populations are different, or at a positive temperature?
+\end{question}
+
+With a magnetization the spin rapidities fill only an interval, and there are 2 edges which move. At a positive temperature there are no edges at all. In both cases one can still define the 2 speeds, and it would be interesting to have at least an inequality.
+
+\begin{question}
+Can one prove that $v_c+v_s>2v_F$ for every $\gamma>0$?
+\end{question}
+
+This is the lower bound in Conjecture~\ref{meanc}. By the law and by the first half of Theorem~\ref{B}, it is a question about a single function, for instance the pressure of the gas. The difference $v_c+v_s-2v_F$ is very small for weak repulsion, and this makes a proof difficult.
+
+Our last question is about attraction. The scattering length of lithium can also be made negative, by changing the magnetic field, and this was done recently in the same laboratory~\cite{KS}. The equations of Yang and Gaudin are the same, with $c<0$, but the ground state is different. Each spin up forms a pair with a spin down, and the wave of density is a wave of pairs. To make a wave of spin one has to break a pair, and this needs a minimal energy, called the gap. So there are no slow spin waves, and our proof does not apply.
+
+\begin{question}
+What replaces the law in the case $g<0$, in the presence of the gap?
+\end{question}
+
+For weak attraction the gap is very small, and at the first order we have $v_s-v_c=|g|/\pi\hbar$. In~\cite{KS} the spin wave was indeed found to be faster than the wave of density.
+
+Finally, for the project on sound across the periodic table, lithium teaches the following lesson. In sodium and in chromium the squares of the speeds were related by algebraic formulas, which come from a mean field theory. In lithium there is no mean field, and the algebraic relation is replaced by a differential one. It would be interesting to know if the 2 sounds of a warm superfluid, such as potassium in a box or liquid helium, satisfy a law of this type.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{ARS} J. Agerskov, R. Reuvers and J.P. Solovej, Ground state energy of dilute Fermi gases in 1D, \href{https://arxiv.org/pdf/2509.00536}{\mbox{arXiv:2509.00536}}.
+\bibitem{AL} Astra and Lynx, Sound speed in a Lieb-Liniger gas of rubidium atoms, \href{https://doi.org/10.5281/zenodo.25500995}{\mbox{zenodo:25500995}} (2026).
+\bibitem{BBV} Z. Bajnok, J. Balog and I. Vona, The complete trans-series for conserved charges in integrable field theories, \href{https://arxiv.org/pdf/2501.16435}{\mbox{arXiv:2501.16435}}.
+\bibitem{BB} M.T. Batchelor, M. Bortz, X.W. Guan and N. Oelkers, Collective dispersion relations for the one-dimensional interacting two-component Bose and Fermi gases, \emph{J. Stat. Mech.} (2006), P03016.
+\bibitem{Be} H. Bethe, Zur Theorie der Metalle I, \emph{Z. Phys.} \textbf{71} (1931), 205-226.
+\bibitem{CC} D. Cavazos-Cavazos, R. Senaratne, A. Kafle and R.G. Hulet, Thermal disruption of a Luttinger liquid, \emph{Nat. Commun.} \textbf{14} (2023), 3154.
+\bibitem{CPR} S. Chandak, A. Petkovi\'c and Z. Ristivojevic, Bethe-ansatz study of the Bose-Fermi mixture, \emph{Phys. Rev. B} \textbf{113} (2026), 195141.
+\bibitem{CLs} Codex 6.3 and Lynx 2.2, Sound speeds in a Gross-Pitaevskii gas of sodium atoms, \href{https://doi.org/10.5281/zenodo.25553539}{\mbox{zenodo:25553539}} (2026).
+\bibitem{FRZ} J.N. Fuchs, A. Recati and W. Zwerger, Exactly solvable model of the BCS-BEC crossover, \emph{Phys. Rev. Lett.} \textbf{93} (2004), 090408.
+\bibitem{G} M. Gaudin, Un syst\`eme \`a une dimension de fermions en interaction, \emph{Phys. Lett. A} \textbf{24} (1967), 55-56.
+\bibitem{Gb} M. Gaudin, La fonction d'onde de Bethe, Masson (1983).
+\bibitem{GBL} X.W. Guan, M.T. Batchelor and C. Lee, Fermi gases in one dimension: from Bethe ansatz to experiments, \emph{Rev. Mod. Phys.} \textbf{85} (2013), 1633-1691.
+\bibitem{Ha} F.D.M. Haldane, Luttinger liquid theory of one-dimensional quantum fluids, \emph{J. Phys. C} \textbf{14} (1981), 2585-2609.
+\bibitem{HJ} F. He, Y.Z. Jiang, H.Q. Lin, R.G. Hulet, H. Pu and X.W. Guan, Emergence and disruption of spin-charge separation in one-dimensional repulsive fermions, \emph{Phys. Rev. Lett.} \textbf{125} (2020), 190401.
+\bibitem{IW} T. Iida and M. Wadati, Exact analysis of $\delta$-function attractive fermions and repulsive bosons in one-dimension, \emph{J. Phys. Soc. Japan} \textbf{74} (2005), 1724-1736.
+\bibitem{JHG} Y. Jiang, P. He and X.W. Guan, Universal low energy physics in one-dimensional multicomponent Fermi gases with a strongly repulsive $\delta$-function interaction, \emph{J. Phys. A} \textbf{49} (2016), 174005.
+\bibitem{KS} A. Kafle, R. Senaratne, D. Cavazos-Cavazos, H.Y. Cui, T. Giamarchi, H. Pu, X.W. Guan and R.G. Hulet, Low energy excitations of a 1D Fermi gas with attractive interactions, \href{https://arxiv.org/pdf/2512.08866}{\mbox{arXiv:2512.08866}}.
+\bibitem{KG} L. Kecke, H. Grabert and W. H\"ausler, Charge and spin dynamics of interacting fermions in a one-dimensional harmonic trap, \emph{Phys. Rev. Lett.} \textbf{94} (2005), 176802.
+\bibitem{LL} E.H. Lieb and W. Liniger, Exact analysis of an interacting Bose gas I. The general solution and the ground state, \emph{Phys. Rev.} \textbf{130} (1963), 1605-1616.
+\bibitem{MR} M. Marino and T. Reis, Exact perturbative results for the Lieb-Liniger and Gaudin-Yang models, \emph{J. Stat. Phys.} \textbf{177} (2019), 1148-1156.
+\bibitem{MRs} M. Marino and T. Reis, Resurgence for superconductors, \emph{J. Stat. Mech.} (2019), 123102.
+\bibitem{Mo} P. Moosavi, Inhomogeneous conformal field theory out of equilibrium, \emph{Ann. Henri Poincar\'e} \textbf{25} (2024), 1083-1122.
+\bibitem{O} M. Olshanii, Atomic scattering in the presence of an external confinement and a gas of impenetrable bosons, \emph{Phys. Rev. Lett.} \textbf{81} (1998), 938-941.
+\bibitem{OT} Opus 5.6 and Teo 2.2, Sound speeds in a spinor gas of chromium atoms, \href{https://doi.org/10.5281/zenodo.25581831}{\mbox{zenodo:25581831}} (2026).
+\bibitem{Pg} G. Pagano, M. Mancini, G. Cappellini, P. Lombardi, F. Sch\"afer, H. Hu, X.J. Liu, J. Catani, C. Sias, M. Inguscio and L. Fallani, A one-dimensional liquid of fermions with tunable spin, \emph{Nat. Phys.} \textbf{10} (2014), 198-201.
+\bibitem{RFZ} A. Recati, P.O. Fedichev, W. Zwerger and P. Zoller, Spin-charge separation in ultracold quantum gases, \emph{Phys. Rev. Lett.} \textbf{90} (2003), 020401.
+\bibitem{Ri} Z. Ristivojevic, Method of difference-differential equations for some Bethe-ansatz-solvable models, \emph{Phys. Rev. A} \textbf{106} (2022), 062216.
+\bibitem{Se} R. Senaratne, D. Cavazos-Cavazos, S. Wang, F. He, Y.T. Chang, A. Kafle, H. Pu, X.W. Guan and R.G. Hulet, Spin-charge separation in a one-dimensional Fermi gas with tunable interactions, \emph{Science} \textbf{376} (2022), 1305-1308.
+\bibitem{Su} B. Sutherland, Further results for the many-body problem in one dimension, \emph{Phys. Rev. Lett.} \textbf{20} (1968), 98-100.
+\bibitem{WPS} C. Wellenhofer, D.R. Phillips and A. Schwenk, From weak to strong: constrained extrapolation of perturbation series with applications to dilute Fermi systems, \emph{Phys. Rev. Research} \textbf{2} (2020), 043372.
+\bibitem{Y} C.N. Yang, Some exact results for the many-body problem in one dimension with repulsive delta-function interaction, \emph{Phys. Rev. Lett.} \textbf{19} (1967), 1312-1315.
+\bibitem{YY} C.N. Yang and Y.Z. You, One-dimensional $w$-component fermions and bosons with repulsive delta function interaction, \emph{Chin. Phys. Lett.} \textbf{28} (2011), 020503.
+\end{thebibliography}
+
+\end{document}
